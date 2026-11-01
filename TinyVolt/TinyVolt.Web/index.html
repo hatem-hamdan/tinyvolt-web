@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>NexuvoSaudi – باور بانك ميدالية</title>
+    <meta name="description" content="باور بانك صغير فيه كيبل Lightning وكيبل USB-C مدمجين. 2000mAh بـ 85 ريال، 4000mAh بـ 99 ريال، قطعتين خصم 25 ريال، توصيل مجاني." />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/images/a.webp" type="image/webp" fetchpriority="high" />
+    <style>
+      html { background: #f4f8f4; }
+      body { margin: 0; background: #f4f8f4; color: #16332b; font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+      .boot { max-width: 1080px; margin: 0 auto; padding: 16px; }
+      .boot-hero { background: #fff; border-radius: 20px; padding: 16px 14px 18px; }
+      .boot-hero h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.25; }
+      .boot-hero p { margin: 10px 0 12px; color: #5d7169; font-size: 15px; }
+      .boot-hero a { display: block; text-align: center; background: #16a34a; color: #fff; text-decoration: none; font-weight: 700; border-radius: 12px; padding: 14px; }
+      .boot-hero img { width: 100%; height: auto; max-height: 42vh; object-fit: contain; margin: 0 0 10px; border-radius: 18px; display: block; }
+      #boot[hidden] { display: none !important; }
+    </style>
+    <script>
+      document.documentElement.lang = "ar";
+      document.documentElement.dir = "rtl";
+    </script>
+    <script>
+      (function (e) {
+        if (e.snaptr) return;
+        var a = (e.snaptr = function () {
+          a.handleRequest ? a.handleRequest.apply(a, arguments) : a.queue.push(arguments);
+        });
+        a.queue = [];
+      })(window);
+      snaptr("init", "b32a14d7-fe32-498b-b699-37607bd99005");
+      snaptr("track", "PAGE_VIEW");
+
+      window.addEventListener("load", function () {
+        var pixel = new Image();
+        pixel.src = "https://tinyvolt-api.onrender.com/api/activity/pixel?t=" + Date.now();
+
+        var snap = document.createElement("script");
+        snap.src = "https://sc-static.net/scevent.min.js";
+        snap.async = true;
+        document.head.appendChild(snap);
+
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject = t;
+          var ttq = w[t] = w[t] || [];
+          ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];
+          ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } };
+          for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+          ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e };
+          ttq.load = function (e, n) {
+            var r = "https://analytics.tiktok.com/i18n/pixel/events.js";
+            ttq._i = ttq._i || {};
+            ttq._i[e] = [];
+            ttq._i[e]._u = r;
+            ttq._t = ttq._t || {};
+            ttq._t[e] = +new Date;
+            ttq._o = ttq._o || {};
+            ttq._o[e] = n || {};
+            n = document.createElement("script");
+            n.async = true;
+            n.src = r + "?sdkid=" + e + "&lib=" + t;
+            e = document.getElementsByTagName("script")[0];
+            e.parentNode.insertBefore(n, e);
+          };
+          ttq.load("DBJ49CJC77UEENV8DC2G");
+          ttq.page();
+        }(window, document, "ttq");
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot" class="boot">
+      <div class="boot-hero">
+        <h1>طاقة تتعلق في مفاتيحك.</h1>
+        <img id="hero-img" src="/images/a.webp" width="800" height="800" alt="باور بانك ميدالية أسود" fetchpriority="high" decoding="sync" />
+        <p>باور بانك صغير فيه كيبل Lightning وكيبل USB-C مدمجين. علّقه في مفاتيحك أو شنطتك.</p>
+        <a href="/product">تسوّق الآن</a>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
