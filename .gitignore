@@ -1,0 +1,9 @@
+MyStore/.vs/
+MyStore.API/bin/ MyStore.Business/bin/ MyStore.DataAccess/bin/
+MyStore.API/obj/ MyStore.Business/obj/ MyStore.DataAccess/obj/
+TinyVolt/**/logs/
+TinyVolt/**/bin/
+TinyVolt/**/obj/
+TinyVolt/**/.vs/
+TinyVolt/_tuwaiq/
+TinyVolt/TinyVolt.Api/appsettings.Development.json
