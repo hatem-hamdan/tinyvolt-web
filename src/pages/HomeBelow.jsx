@@ -1,0 +1,123 @@
+import { Link } from "react-router-dom";
+import { ReviewList } from "../components/store/ReviewList";
+import { SocialProof } from "../components/store/SocialProof";
+import { useStore } from "../context/StoreContext";
+import { GALLERY_IMAGES, HERO_IMAGE, LIFESTYLE_IMAGE, formatMoney, stockSummary, unitPrice } from "../data/catalog";
+import { t, tx } from "../i18n";
+
+const FEATURES = [
+  ["🔌", "Cables built in", "Lightning and USB-C cables tuck into the body. Nothing extra to carry."],
+  ["🔑", "Clips anywhere", "The keyring loop fits your keys, backpack, or gym bag."],
+  ["🤏", "Tiny by design", "Pocket-sized, so it goes wherever your keys go."],
+  ["🔦", "Built-in light", "An LED flashlight on the front edge for dark moments."],
+];
+
+const SPECS = [
+  ["Capacity", "2000 mAh or 4000 mAh"],
+  ["Connectors", "Built-in Lightning + USB-C"],
+  ["Colors", ""],
+  ["Attachment", "Keyring loop"],
+  ["Light", "LED flashlight"],
+  ["Size", "Pocket-sized"],
+];
+
+export function HomeBelow() {
+  const { variants, currency, productName } = useStore();
+  const fromPrice = variants.length ? Math.min(...variants.map((variant) => unitPrice(variant, currency))) : 0;
+
+  return (
+    <>
+      <h2 className="section-title" id="features">
+        {t("Small enough to forget. Handy when it counts.")}
+      </h2>
+      <p className="section-copy">{t("Everything you need to top up your phone, on your keys.")}</p>
+      <div className="features">
+        {FEATURES.map(([icon, title, copy]) => (
+          <article className="card feature" key={title}>
+            <span>{icon}</span>
+            <b>{t(title)}</b>
+            <p>{t(copy)}</p>
+          </article>
+        ))}
+      </div>
+
+      <div className="life">
+        <img className="photo" src={LIFESTYLE_IMAGE} alt="" loading="lazy" decoding="async" />
+        <div>
+          <div className="eyebrow">{t("ONE POWER BANK · BOTH PORTS")}</div>
+          <h3>{t("Charges iPhone and Android")}</h3>
+          <p>{t("Lightning for iPhone, USB-C for Android and other USB-C devices. Pull out the cable you need and plug in.")}</p>
+          <div className="ports">
+            <span>Lightning</span>
+            <span>USB-C</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 className="section-title">{t("See it from every angle")}</h2>
+      <p className="section-copy">{t("Matte finish, compact shape, built-in cables.")}</p>
+      <div className="angles">
+        {GALLERY_IMAGES.map((src) => (
+          <img className="photo" key={src} src={src} alt="" loading="lazy" decoding="async" />
+        ))}
+      </div>
+
+      <h2 className="section-title">{t("Pick yours")}</h2>
+      <div className="pick-card">
+        <img className="photo" src={HERO_IMAGE} alt="" loading="lazy" decoding="async" />
+        <b style={{ display: "block", margin: "12px 0 2px", fontSize: 19 }}>{t(productName)}</b>
+        <SocialProof centered />
+        <div className="small">{stockSummary(variants)}</div>
+        <div className="price" style={{ margin: "6px 0 6px" }}>
+          {tx("From", "يبدأ من")} {formatMoney(fromPrice, currency)}
+        </div>
+        <div className="small" style={{ margin: "0 0 14px", fontWeight: 700 }}>
+          {tx("2000mAh 70 SAR · 4000mAh 79 SAR. Two pieces, 25 SAR off.", "2000mAh بـ 70 · 4000mAh بـ 79 · قطعتين خصم 25 ريال")}
+        </div>
+        <Link className="primary full" to="/product">
+          {t("View product")}
+        </Link>
+      </div>
+
+      <h2 className="section-title" id="specs">
+        {t("Specs")}
+      </h2>
+      <div className="specs">
+        {SPECS.map(([label, value]) => (
+          <div className="spec-row" key={label}>
+            <span>{t(label)}</span>
+            <b>{label === "Colors" ? stockSummary(variants) : t(value)}</b>
+          </div>
+        ))}
+      </div>
+
+      <ReviewList />
+
+      <h2 className="section-title" id="faq">
+        {t("FAQ")}
+      </h2>
+      <details className="faq-item">
+        <summary>{t("Which phones does it work with?")}</summary>
+        <p>{t("Lightning cable for iPhone, USB-C cable for Android and other USB-C devices.")}</p>
+      </details>
+      <details className="faq-item">
+        <summary>{t("Which capacity should I pick?")}</summary>
+        <p>{tx("2000 mAh is 70 SAR. 4000 mAh is 79 SAR and holds more charge. Two pieces of any size, 25 SAR off.", "2000mAh بـ 70 ريال، أخف للحمل اليومي. 4000mAh بـ 79 ريال ويشيل شحن أكثر. أي قطعتين خصم 25 ريال.")}</p>
+      </details>
+      <details className="faq-item">
+        <summary>{t("Do you ship to the US and the UK?")}</summary>
+        <p>{t("Yes. One item ships for $7 or £5.50. Two or more ship free.")}</p>
+      </details>
+      <details className="faq-item">
+        <summary>{tx("What is the return and exchange policy?", "ما هي سياسة الاسترجاع والاستبدال؟")}</summary>
+        <p>
+          {tx(
+            "3 days from delivery. Manufacturing defects only are replaced. Returns are not accepted if the product works. Full details on the returns page.",
+            "خلال 3 أيام من الاستلام. يُستبدل المنتج عند وجود عيب تصنيع فقط. لا يُقبل الاسترجاع إذا كان المنتج يعمل بشكل سليم. التفاصيل في صفحة السياسة."
+          )}{" "}
+          <a href="/returns-policy">{tx("Returns & exchange", "الاسترجاع والاستبدال")}</a>
+        </p>
+      </details>
+    </>
+  );
+}

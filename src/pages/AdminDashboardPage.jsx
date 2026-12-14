@@ -1,0 +1,425 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { errorMessage } from "../api/client";
+import { getAdminActivity, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, updateAdminOrder } from "../api/orderApi";
+import { Spinner } from "../components/Spinner";
+import { useStore } from "../context/StoreContext";
+import { connectorLabel, formatMoney } from "../data/catalog";
+import { isArabic, t } from "../i18n";
+
+export function AdminDashboardPage() {
+  const { session, setAuthOpen, storefront, switchStorefront } = useStore();
+  const [orders, setOrders] = useState([]);
+  const [returns, setReturns] = useState([]);
+  const [visits, setVisits] = useState([]);
+  const [cartEvents, setCartEvents] = useState([]);
+  const [filter, setFilter] = useState("saudi");
+  const [message, setMessage] = useState("");
+  const [pending, setPending] = useState("");
+  const [switching, setSwitching] = useState(false);
+  const [loading, setLoading] = useState(session?.role === "Admin");
+
+  useEffect(() => {
+    if (session?.role !== "Admin") {
+      return undefined;
+    }
+
+    let active = true;
+    setLoading(true);
+
+    Promise.all([getAdminOrders(), getAdminReturns(), getAdminActivity()])
+      .then(([orderRes, returnRes, activityRes]) => {
+        if (!active) {
+          return;
+        }
+
+        setOrders(orderRes.data || []);
+        setReturns(returnRes.data || []);
+        setVisits(activityRes.data?.visits || []);
+        setCartEvents(activityRes.data?.cartEvents || []);
+      })
+      .catch((error) => {
+        if (active) {
+          setMessage(errorMessage(error, t("Could not load the admin board.")));
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [session]);
+
+  const visibleOrders = useMemo(() => orders.filter((order) => matchesFilter(order, filter)), [filter, orders]);
+  const saudiCount = orders.filter((order) => order.country === "Saudi Arabia").length;
+  const openReturns = returns.filter((row) => row.status === "Requested").length;
+
+  async function onSwitch() {
+    if (switching) {
+      return;
+    }
+
+    setSwitching(true);
+
+    try {
+      await switchStorefront(storefront === "mini" ? "main" : "mini");
+    } catch {
+      setMessage(t("Could not switch the storefront."));
+    } finally {
+      setSwitching(false);
+    }
+  }
+
+  async function decide(returnNumber, action) {
+    setPending(returnNumber);
+    setMessage("");
+
+    try {
+      if (action === "refund") {
+        await refundReturn(returnNumber);
+      } else {
+        await rejectReturn(returnNumber);
+      }
+
+      const response = await getAdminReturns();
+      setReturns(response.data || []);
+    } catch (error) {
+      setMessage(errorMessage(error, t("Could not update this return.")));
+    } finally {
+      setPending("");
+    }
+  }
+
+  if (!session) {
+    return (
+      <section className="admin-board">
+        <h2>{t("Admin board")}</h2>
+        <p className="muted">{t("Sign in with an admin account.")}</p>
+        <button type="button" className="primary" onClick={() => setAuthOpen(true)}>
+          {t("Sign in")}
+        </button>
+      </section>
+    );
+  }
+
+  if (session.role !== "Admin") {
+    return (
+      <section className="admin-board">
+        <h2>{t("Admin board")}</h2>
+        <p className="muted">{t("This page is for the store admin.")}</p>
+        <Link className="text-button" to="/">
+          {t("← Back to store")}
+        </Link>
+      </section>
+    );
+  }
+
+  return (
+    <section className="admin-board">
+      <div className="admin-head">
+        <div>
+          <Link className="text-button" to="/">
+            {t("← Back to store")}
+          </Link>
+          <h2 className="page-heading">{t("Admin board")}</h2>
+          <p className="muted">{t("Orders, returns, and visitors in one place.")}</p>
+        </div>
+        <button type="button" className="ghost compact" disabled={switching} onClick={onSwitch}>
+          {storefront === "mini" ? t("Back to main product") : t("Switch to 1500mAh")}
+        </button>
+      </div>
+
+      <div className="admin-stats">
+        <Stat label={t("Orders")} value={orders.length} />
+        <Stat label={t("Saudi orders")} value={saudiCount} />
+        <Stat label={t("Return requests")} value={openReturns} />
+        <Stat label={t("Visitors")} value={visits.length} />
+      </div>
+
+      {message ? <p className="form-error">{message}</p> : null}
+      {loading ? <Spinner label={t("Loading the admin board…")} /> : null}
+
+      <h3 className="admin-section">{t("All orders")}</h3>
+      <div className="inline-row" style={{ margin: "0 0 14px", flexWrap: "wrap" }}>
+        {[
+          ["saudi", "Saudi orders"],
+          ["main", "Main product"],
+          ["mini", "1500mAh"],
+          ["all", "All orders"],
+        ].map(([id, label]) => (
+          <button key={id} type="button" className={filter === id ? "primary compact" : "ghost compact"} onClick={() => setFilter(id)}>
+            {t(label)}
+          </button>
+        ))}
+      </div>
+      {!loading && visibleOrders.length === 0 ? <p className="muted">{t("No orders in this list.")}</p> : null}
+      <div className="admin-list">
+        {visibleOrders.map((order) => (
+          <article className="admin-card" key={order.orderNumber}>
+            <div className="admin-card-top">
+              <b>{order.orderNumber}</b>
+              <span>{t(productKind(order))}</span>
+              <span>{t(order.status)}</span>
+              <span>{payLabel(order.paymentMethod)}</span>
+              <strong>{formatMoney(order.total, order.currency)}</strong>
+            </div>
+            <dl className="admin-kv">
+              <Row label={t("Full name")} value={order.fullName} />
+              <Row label={t("Phone number")} value={order.phone} />
+              <Row label={t("Email")} value={order.email} />
+              <Row label={t("Region")} value={order.region} />
+              <Row label={t("City")} value={order.city} />
+              <Row label={t("Address")} value={order.addressLine} />
+              <Row label={t("Postal code")} value={order.postalCode && order.postalCode !== "00000" ? order.postalCode : "—"} />
+              <Row label={t("Country")} value={t(order.country) || order.country} />
+              <Row
+                label={t("Items")}
+                value={(order.items || [])
+                  .map(
+                    (item) =>
+                      `${t(item.productName || productFromCapacity(item.capacity))} · ${t(item.color)} · ${t(connectorLabel(item.capacity))} × ${item.quantity}`
+                  )
+                  .join(" · ")}
+              />
+              <Row
+                label={t("Shipping")}
+                value={Number(order.shippingAmount) ? formatMoney(order.shippingAmount, order.currency) : t("Free")}
+              />
+              <Row label={t("Date")} value={formatWhen(order.createdAt)} />
+            </dl>
+            <OrderControls
+              order={order}
+              onSaved={(saved) => setOrders((current) => current.map((row) => (row.orderNumber === saved.orderNumber ? saved : row)))}
+            />
+          </article>
+        ))}
+      </div>
+
+      <h3 className="admin-section">{t("Return requests")}</h3>
+      {!loading && returns.length === 0 ? <p className="muted">{t("No return requests yet.")}</p> : null}
+      <div className="admin-list">
+        {returns.map((row) => (
+          <article className="admin-card" key={row.returnNumber}>
+            <div className="admin-card-top">
+              <b>{row.returnNumber}</b>
+              <span>{row.orderNumber}</span>
+              <span>{t(row.status)}</span>
+              <strong>{formatMoney(row.amount, row.currency)}</strong>
+            </div>
+            <dl className="admin-kv">
+              <Row label={t("Email")} value={row.email} />
+              <Row
+                label={t("Items")}
+                value={(row.items || []).map((item) => `${t(item.color)} · ${t(connectorLabel(item.capacity))} × ${item.quantity}`).join(" · ")}
+              />
+              <Row label={t("Reason")} value={row.reason} />
+              <Row label={t("Date")} value={formatWhen(row.createdAt)} />
+            </dl>
+            {row.status === "Requested" ? (
+              <div className="inline-row" style={{ marginTop: 10 }}>
+                <button type="button" className="primary compact" disabled={pending === row.returnNumber} onClick={() => decide(row.returnNumber, "refund")}>
+                  {t("Refund")}
+                </button>
+                <button type="button" className="ghost compact" disabled={pending === row.returnNumber} onClick={() => decide(row.returnNumber, "reject")}>
+                  {t("Reject")}
+                </button>
+              </div>
+            ) : null}
+          </article>
+        ))}
+      </div>
+
+      <h3 className="admin-section">{t("Who opened the site")}</h3>
+      {!loading && visits.length === 0 ? <p className="muted">{t("No visits yet.")}</p> : null}
+      <div className="admin-table-wrap">
+        <table className="admin-table">
+          <thead>
+            <tr>
+              <th>{t("IP")}</th>
+              <th>{t("Date")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {visits.map((visit) => (
+              <tr key={visit.visitID}>
+                <td>
+                  {visit.ipAddress}
+                  {isMine(visit) ? <span className="you-badge">{t("You")}</span> : null}
+                </td>
+                <td>{formatWhen(visit.createdAt)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 className="admin-section">{t("Who added an item to the bag")}</h3>
+      {!loading && cartEvents.length === 0 ? <p className="muted">{t("No bag activity yet.")}</p> : null}
+      <div className="admin-table-wrap">
+        <table className="admin-table">
+          <thead>
+            <tr>
+              <th>{t("Item")}</th>
+              <th>{t("Email")}</th>
+              <th>{t("IP")}</th>
+              <th>{t("Date")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cartEvents.map((row) => (
+              <tr key={row.cartEventID}>
+                <td>
+                  {t(row.color)} · {t(connectorLabel(row.capacity))} × {row.quantity}
+                </td>
+                <td>{row.email || t("Guest")}</td>
+                <td>
+                  {row.ipAddress || "—"}
+                  {row.isMine ? <span className="you-badge">{t("You")}</span> : null}
+                </td>
+                <td>{formatWhen(row.createdAt)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+const STATUS_OPTIONS = [
+  ["Placed", "تم الطلب"],
+  ["Preparing", "قيد التجهيز"],
+  ["Shipped", "تم الشحن"],
+  ["Delivered", "تم التسليم"],
+];
+
+// Status + tracking number editor shown under each order card.
+function OrderControls({ order, onSaved }) {
+  const [status, setStatus] = useState(order.status);
+  const [tracking, setTracking] = useState(order.trackingNumber || "");
+  const [saving, setSaving] = useState(false);
+  const [note, setNote] = useState("");
+
+  // An unpaid card order: the server refuses changes, so show why instead of controls.
+  if (order.status === "Pending") {
+    return <p className="muted">{isArabic ? "الطلب بانتظار تأكيد الدفع من طويق." : "Waiting for Tuwaiq payment."}</p>;
+  }
+
+  const changed = status !== order.status || tracking.trim() !== (order.trackingNumber || "");
+
+  async function save() {
+    setSaving(true);
+    setNote("");
+
+    try {
+      const response = await updateAdminOrder(order.orderNumber, { status, trackingNumber: tracking.trim() });
+      onSaved(response.data);
+      setNote(isArabic ? "تم الحفظ." : "Saved.");
+    } catch (error) {
+      setNote(errorMessage(error, isArabic ? "ما انحفظ. حاول مرة ثانية." : "Not saved. Try again."));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="inline-row" style={{ marginTop: 12, gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+      <select value={status} onChange={(event) => setStatus(event.target.value)} disabled={saving}>
+        {STATUS_OPTIONS.map(([value, arabic]) => (
+          <option key={value} value={value}>
+            {isArabic ? arabic : value}
+          </option>
+        ))}
+      </select>
+      <input
+        value={tracking}
+        onChange={(event) => setTracking(event.target.value)}
+        placeholder={isArabic ? "رقم التتبع" : "Tracking number"}
+        maxLength={50}
+        disabled={saving}
+      />
+      <button type="button" className="primary compact" onClick={save} disabled={saving || !changed}>
+        {saving ? (isArabic ? "جاري الحفظ…" : "Saving…") : isArabic ? "حفظ" : "Save"}
+      </button>
+      {note ? <span className="muted">{note}</span> : null}
+    </div>
+  );
+}
+
+function Stat({ label, value }) {
+  return (
+    <div className="admin-stat">
+      <b>{value}</b>
+      <span>{label}</span>
+    </div>
+  );
+}
+
+function Row({ label, value }) {
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd>{value || "—"}</dd>
+    </div>
+  );
+}
+
+function matchesFilter(order, filter) {
+  const mini = isMiniOrder(order);
+
+  if (filter === "saudi") {
+    return order.country === "Saudi Arabia";
+  }
+
+  if (filter === "main") {
+    return order.country === "Saudi Arabia" && !mini;
+  }
+
+  if (filter === "mini") {
+    return order.country === "Saudi Arabia" && mini;
+  }
+
+  return true;
+}
+
+function isMiniOrder(order) {
+  return (order.items || []).some((item) => String(item.capacity || "").startsWith("1500"));
+}
+
+function productKind(order) {
+  return isMiniOrder(order) ? "1500mAh" : "Main product";
+}
+
+function productFromCapacity(capacity) {
+  return String(capacity || "").startsWith("1500") ? "Mini Power Bank" : "Keychain Power Bank";
+}
+
+function payLabel(method) {
+  if (method === "TuwaiqPay") {
+    return "طويق باي";
+  }
+
+  if (method === "COD") {
+    return t("Cash on delivery");
+  }
+
+  if (method === "Link") {
+    return t("Pay now");
+  }
+
+  return method || "—";
+}
+
+function formatWhen(value) {
+  const text = String(value || "");
+  const date = new Date(/Z$|[+-]\d\d:\d\d$/.test(text) ? text : `${text}Z`);
+  return date.toLocaleString(isArabic ? "ar-SA" : "en-US");
+}
+
+function isMine(row) {
+  return Boolean(row?.mine || row?.isMine);
+}
