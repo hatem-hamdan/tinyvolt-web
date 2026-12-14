@@ -74,7 +74,20 @@ export function AdminDashboardPage() {
     }
   }
 
-  async function decide(returnNumber, action) {
+  async function decide(returnNumber, action, row) {
+    if (action === "refund" && row?.manualRefund) {
+      const amount = formatMoney(row.amount, row.currency);
+      const sure = window.confirm(
+        isArabic
+          ? `تأكد إنك رجّعت ${amount} للعميل بنفسك (من تطبيق طويق أو تحويل). تسجّل الاسترجاع الحين؟`
+          : `Have you sent ${amount} back to the customer yourself? Record the refund now?`
+      );
+
+      if (!sure) {
+        return;
+      }
+    }
+
     setPending(returnNumber);
     setMessage("");
 
@@ -217,12 +230,13 @@ export function AdminDashboardPage() {
                 value={(row.items || []).map((item) => `${t(item.color)} · ${t(connectorLabel(item.capacity))} × ${item.quantity}`).join(" · ")}
               />
               <Row label={t("Reason")} value={row.reason} />
+              <Row label={isArabic ? "طريقة الدفع" : "Payment"} value={payLabel(row.paymentMethod)} />
               <Row label={t("Date")} value={formatWhen(row.createdAt)} />
             </dl>
             {row.status === "Requested" ? (
               <div className="inline-row" style={{ marginTop: 10 }}>
-                <button type="button" className="primary compact" disabled={pending === row.returnNumber} onClick={() => decide(row.returnNumber, "refund")}>
-                  {t("Refund")}
+                <button type="button" className="primary compact" disabled={pending === row.returnNumber} onClick={() => decide(row.returnNumber, "refund", row)}>
+                  {row.manualRefund ? (isArabic ? "تم الاسترجاع يدوياً" : "Mark refunded") : t("Refund")}
                 </button>
                 <button type="button" className="ghost compact" disabled={pending === row.returnNumber} onClick={() => decide(row.returnNumber, "reject")}>
                   {t("Reject")}

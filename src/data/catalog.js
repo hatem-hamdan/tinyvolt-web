@@ -216,7 +216,8 @@ export function formatOrderTotal(order) {
   return formatMoney(order.total, order.currency);
 }
 
-export const ORDER_CAP = 99;
+// The server accepts at most 10 of one item (OrderDtos [Range(1, 10)]).
+export const ORDER_CAP = 10;
 
 export function findVariant(variants, color, capacity) {
   return variants.find((variant) => variant.color === color && variant.capacity === capacity) || null;
