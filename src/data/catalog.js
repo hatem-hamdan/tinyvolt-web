@@ -94,7 +94,7 @@ export const SHOTS = [
 
 export const SIZE_VIDEO = "/media/size-compare.mp4";
 
-export const ARABIC_SAR_2000 = 5; // TEMP test price, normal price is 70
+export const ARABIC_SAR_2000 = 100; // TEMP test price, normal price is 70
 export const ARABIC_SAR_4000 = 79;
 export const ARABIC_SAR_MINI = 99;
 export const ARABIC_PRODUCT_SAR = ARABIC_SAR_2000;
