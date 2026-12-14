@@ -11,6 +11,7 @@ const ProductPage = lazy(() => import("./pages/ProductPage").then((module) => ({
 const CheckoutPage = lazy(() => import("./pages/CheckoutPage").then((module) => ({ default: module.CheckoutPage })));
 const OrdersPage = lazy(() => import("./pages/OrdersPage").then((module) => ({ default: module.OrdersPage })));
 const OrderPage = lazy(() => import("./pages/OrderPage").then((module) => ({ default: module.OrderPage })));
+const OrderLinkPage = lazy(() => import("./pages/OrderLinkPage").then((module) => ({ default: module.OrderLinkPage })));
 const InfoPage = lazy(() => import("./pages/InfoPage").then((module) => ({ default: module.InfoPage })));
 const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage").then((module) => ({ default: module.ResetPasswordPage })));
 const AdminDashboardPage = lazy(() => import("./pages/AdminDashboardPage").then((module) => ({ default: module.AdminDashboardPage })));
@@ -63,6 +64,7 @@ export default function App() {
               <Route path="/checkout" element={<RouteError><CheckoutPage /></RouteError>} />
               <Route path="/orders" element={<OrdersPage />} />
               <Route path="/orders/:orderNumber" element={<OrderPage />} />
+              <Route path="/o/:orderNumber" element={<OrderLinkPage />} />
               <Route path="/admin" element={<AdminDashboardPage />} />
               <Route path="/admin/activity" element={<Navigate to="/admin" replace />} />
               <Route path="/admin/orders" element={<Navigate to="/admin" replace />} />

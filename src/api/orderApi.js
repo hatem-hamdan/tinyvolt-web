@@ -20,6 +20,15 @@ export function confirmTuwaiqPay(body) {
   return api.post("/api/orders/tuwaiqpay/confirm", body);
 }
 
+// Opens an order from its private link (/o/NX-...?k=...). No account or phone needed.
+export function getOrderByLink(orderNumber, key) {
+  return api.get(`/api/orders/link/${encodeURIComponent(orderNumber)}`, { params: { k: key } });
+}
+
+export function orderLink(order) {
+  return order?.accessKey ? `${window.location.origin}/o/${order.orderNumber}?k=${order.accessKey}` : "";
+}
+
 export function trackOrder(orderNumber, phone) {
   return api.post("/api/orders/track", { orderNumber, phone });
 }

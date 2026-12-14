@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { getOrder, readSavedOrders, requestReturn, trackOrder } from "../api/orderApi";
+import { getOrder, orderLink, readSavedOrders, requestReturn, trackOrder } from "../api/orderApi";
 import { errorMessage } from "../api/client";
 import { Spinner } from "../components/Spinner";
 import { useStore } from "../context/StoreContext";
@@ -120,13 +120,14 @@ export function OrderPage() {
       {justPlaced ? (
         <div className="guest-keep-box" role="status">
           <span className="pay-notice-badge">{tx("Order received", "تم استلام الطلب")}</span>
-          <h3>{tx("Save these details", "احفظ هالبيانات")}</h3>
+          <h3>{tx("Save your order link", "احفظ رابط طلبك")}</h3>
           <p>
             {tx(
-              "Your order is saved in our system. Keep the order number and the phone you used so you can track it anytime.",
-              "طلبك محفوظ عندنا. احفظ رقم الطلب والجوال اللي طلبت فيه عشان تقدر تتابعه في أي وقت."
+              "This private link opens your order on any phone, no account needed. Send it to yourself on WhatsApp.",
+              "هالرابط الخاص يفتح طلبك من أي جوال بدون حساب. أرسله لنفسك واتساب عشان يكون عندك."
             )}
           </p>
+          <OrderLinkActions order={order} />
           <div className="guest-keep-row">
             <div>
               <span className="small">{tx("Order number", "رقم الطلب")}</span>
@@ -199,7 +200,46 @@ export function OrderPage() {
         <span>{formatOrderTotal(order)}</span>
       </div>
       <ReturnBox order={order} onDone={setOrder} />
+      {!justPlaced && order.accessKey ? (
+        <div className="return-box">
+          <h3>{tx("Order link", "رابط الطلب")}</h3>
+          <p className="muted">{tx("Opens this order on any phone.", "يفتح هالطلب من أي جوال.")}</p>
+          <OrderLinkActions order={order} />
+        </div>
+      ) : null}
     </section>
+  );
+}
+
+function OrderLinkActions({ order }) {
+  const [copied, setCopied] = useState(false);
+  const link = orderLink(order);
+
+  if (!link) {
+    return null;
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  const text = tx(`My NexuvoSaudi order ${order.orderNumber}: ${link}`, `طلبي من NexuvoSaudi رقم ${order.orderNumber}: ${link}`);
+
+  return (
+    <div className="inline-row" style={{ gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+      <a className="primary compact" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">
+        {tx("Send to my WhatsApp", "أرسله لنفسي واتساب")}
+      </a>
+      <button type="button" className="ghost compact" onClick={copy}>
+        {copied ? tx("Copied", "تم النسخ") : tx("Copy link", "نسخ الرابط")}
+      </button>
+    </div>
   );
 }
 

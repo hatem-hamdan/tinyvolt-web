@@ -18,6 +18,7 @@ export function OrdersPage() {
   const [lookupPhone, setLookupPhone] = useState("");
   const [lookupError, setLookupError] = useState("");
   const [lookupBusy, setLookupBusy] = useState(false);
+  const [lookupOpen, setLookupOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -109,13 +110,23 @@ export function OrdersPage() {
               <div className="small">
                 {t(order.status)} · {formatOrderTotal(order)}
               </div>
+              <div className="small" style={{ color: "var(--accent)", fontWeight: 700, marginTop: 6 }}>
+                {tx("Track · Request a return ←", "تتبّع الطلب · طلب استرجاع ←")}
+              </div>
             </Link>
           ))}
         </div>
       ) : null}
 
+      {status === "ready" && orders.length > 0 && !lookupOpen ? (
+        <button type="button" className="text-button" style={{ marginTop: 16 }} onClick={() => setLookupOpen(true)}>
+          {tx("Ordered on another phone? Find it here", "طلبت من جوال ثاني؟ ابحث عن طلبك")}
+        </button>
+      ) : null}
+
+      {status !== "ready" || orders.length === 0 || lookupOpen ? (
       <form className="guest-lookup" onSubmit={findOrder}>
-        <h3>{tx("Find an order", "استرجاع طلب")}</h3>
+        <h3>{tx("Find an order", "البحث عن طلب")}</h3>
         <p className="muted">
           {tx(
             "Use the order number and the same phone number from checkout.",
@@ -150,6 +161,7 @@ export function OrdersPage() {
           {lookupBusy ? t("Loading your order…") : tx("Find order", "عرض الطلب")}
         </button>
       </form>
+      ) : null}
     </section>
   );
 }
