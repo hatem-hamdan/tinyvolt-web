@@ -79,14 +79,6 @@ function readLegacyOrder() {
   }
 }
 
-export function createPendingOrder(order) {
-  return api.post("/api/orders/pending", order);
-}
-
-export function completePendingOrder() {
-  return api.post("/api/orders/pending/complete");
-}
-
 export function getMyOrders() {
   return api.get("/api/orders");
 }
