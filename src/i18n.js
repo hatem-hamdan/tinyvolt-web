@@ -446,6 +446,7 @@ const AR = {
   "Handed to you": "وصلك",
   Placed: "تم الطلب",
   Cancelled: "ملغي",
+  "This phone already has open cash orders. Contact us on WhatsApp.": "هذا الرقم عليه طلبات دفع عند الاستلام ما وصلت للحين. تواصل معنا واتساب.",
   "Could not cancel this order.": "ما قدرنا نلغي الطلب، حاول مرة ثانية.",
   "This order can no longer be cancelled.": "الطلب انشحن، ما يمكن إلغاؤه.",
   "Returns open once the order is delivered.": "الإبلاغ عن عيب يكون بعد ما يوصلك الطلب.",

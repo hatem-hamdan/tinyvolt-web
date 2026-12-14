@@ -100,7 +100,11 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
       const body = { ...orderBody(), ...adsBody() };
       const response = await createCodOrder(body);
       rememberLastOrder(response.data.orderNumber, body.phone);
-      trackPurchase(response.data, body.phone);
+
+      // 201 = new order. 200 = the same order sent again; its purchase is already counted.
+      if (response.status === 201) {
+        trackPurchase(response.data, body.phone);
+      }
       await new Promise((resolve) => window.setTimeout(resolve, 400));
       clearCart();
       navigate(`/orders/${response.data.orderNumber}`, { state: { order: response.data, justPlaced: true } });
