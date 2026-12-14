@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { getOrder, orderLink, readSavedOrders, requestReturn, trackOrder } from "../api/orderApi";
+import { cancelOrder, getOrder, orderLink, readSavedOrders, requestReturn, trackOrder } from "../api/orderApi";
 import { errorMessage } from "../api/client";
 import { Spinner } from "../components/Spinner";
 import { useStore } from "../context/StoreContext";
@@ -158,7 +158,8 @@ export function OrderPage() {
         {formatWhen(order.createdAt)} · {formatOrderTotal(order)}
         {order.paymentMethod ? ` · ${t(order.paymentMethod === "COD" ? "Cash on delivery" : order.paymentMethod)}` : ""}
       </p>
-      <div className="track">
+      {order.status === "Cancelled" ? <CancelledNotice order={order} /> : null}
+      <div className="track" style={order.status === "Cancelled" ? { display: "none" } : undefined}>
         {STEPS.map((label, index) => (
           <div className={index <= stepIndex ? "step done" : "step"} key={label}>
             <div className="rail">
@@ -199,7 +200,7 @@ export function OrderPage() {
         <span>{t("Total")}</span>
         <span>{formatOrderTotal(order)}</span>
       </div>
-      <ReturnBox order={order} onDone={setOrder} />
+      <OrderActions order={order} onDone={setOrder} />
       {!justPlaced && order.accessKey ? (
         <div className="return-box">
           <h3>{tx("Order link", "رابط الطلب")}</h3>
@@ -243,12 +244,95 @@ function OrderLinkActions({ order }) {
   );
 }
 
+// One action box that changes with the order status:
+// before shipping -> cancel, on the way -> note, delivered -> report a defect.
+function OrderActions({ order, onDone }) {
+  if (order.status === "Placed" || order.status === "Preparing") {
+    return <CancelBox order={order} onDone={onDone} />;
+  }
+
+  if (order.status === "Shipped") {
+    return (
+      <div className="return-box">
+        <p className="muted">{tx("Your order is on the way, so it can't be cancelled now.", "طلبك في الطريق، ما يمكن إلغاؤه الحين.")}</p>
+      </div>
+    );
+  }
+
+  if (order.status === "Delivered") {
+    return <ReturnBox order={order} onDone={onDone} />;
+  }
+
+  return null;
+}
+
+function CancelBox({ order, onDone }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const paidByCard = order.paymentMethod === "TuwaiqPay";
+
+  async function cancel() {
+    if (busy) {
+      return;
+    }
+
+    const question = paidByCard
+      ? tx("Cancel this order? We'll send your money back.", "متأكد تبي تلغي الطلب؟ بنرجّع لك المبلغ.")
+      : tx("Cancel this order?", "متأكد تبي تلغي الطلب؟");
+
+    if (!window.confirm(question)) {
+      return;
+    }
+
+    const phone = readSavedOrders().find((row) => row.orderNumber === order.orderNumber)?.phone || order.phone || "";
+    setBusy(true);
+    setError("");
+
+    try {
+      const response = await cancelOrder(order.orderNumber, { phone, key: order.accessKey || undefined });
+      onDone(response.data);
+    } catch (requestError) {
+      setError(t(errorMessage(requestError, "Could not cancel this order.")));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="return-box">
+      <h3>{tx("Changed your mind?", "غيّرت رأيك؟")}</h3>
+      <p className="muted">{tx("You can cancel until the order ships.", "تقدر تلغي الطلب قبل ما ينشحن.")}</p>
+      {error ? <p className="form-error">{error}</p> : null}
+      <button type="button" className="ghost full" onClick={cancel} disabled={busy}>
+        {busy ? tx("Cancelling…", "جاري الإلغاء…") : tx("Cancel order", "إلغاء الطلب")}
+      </button>
+    </div>
+  );
+}
+
+function CancelledNotice({ order }) {
+  const paidByCard = order.paymentMethod === "TuwaiqPay";
+
+  return (
+    <div className="return-box" role="status">
+      <h3>{tx("Order cancelled", "تم إلغاء الطلب")}</h3>
+      {paidByCard && order.refundedAt ? (
+        <p className="muted">{tx("Your money has been sent back.", "تم إرجاع المبلغ لك.")}</p>
+      ) : null}
+      {paidByCard && !order.refundedAt ? (
+        <p className="muted">{tx("We'll send your money back and let you know.", "بنرجّع لك المبلغ ونبلغك.")}</p>
+      ) : null}
+    </div>
+  );
+}
+
 function ReturnBox({ order, onDone }) {
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const returns = order.returns || [];
-  const tooOld = Date.now() - new Date(order.createdAt).getTime() > 3 * 24 * 60 * 60 * 1000;
+  // 3 days count from delivery (older orders have no delivery date, so the order date is used).
+  const tooOld = Date.now() - new Date(order.deliveredAt || order.createdAt).getTime() > 3 * 24 * 60 * 60 * 1000;
   const open = returns.some((row) => row.status === "Requested");
 
   async function submit(event) {

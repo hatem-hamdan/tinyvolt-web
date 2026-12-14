@@ -172,11 +172,15 @@ export function AdminDashboardPage() {
       {!loading && visibleOrders.length === 0 ? <p className="muted">{t("No orders in this list.")}</p> : null}
       <div className="admin-list">
         {visibleOrders.map((order) => (
-          <article className="admin-card" key={order.orderNumber}>
+          <article
+            className="admin-card"
+            key={order.orderNumber}
+            style={order.status === "Cancelled" ? { opacity: 0.6, borderColor: "#d33", background: "rgba(221, 51, 51, 0.05)" } : undefined}
+          >
             <div className="admin-card-top">
               <b>{order.orderNumber}</b>
               <span>{t(productKind(order))}</span>
-              <span>{t(order.status)}</span>
+              <span style={order.status === "Cancelled" ? { color: "#d33", fontWeight: 700 } : undefined}>{t(order.status)}</span>
               <span>{payLabel(order.paymentMethod)}</span>
               <strong>{formatMoney(order.total, order.currency)}</strong>
             </div>
@@ -309,6 +313,7 @@ const STATUS_OPTIONS = [
   ["Preparing", "قيد التجهيز"],
   ["Shipped", "تم الشحن"],
   ["Delivered", "تم التسليم"],
+  ["Cancelled", "إلغاء الطلب"],
 ];
 
 // Status + tracking number editor shown under each order card.
@@ -323,9 +328,24 @@ function OrderControls({ order, onSaved }) {
     return <p className="muted">{isArabic ? "الطلب بانتظار تأكيد الدفع من طويق." : "Waiting for Tuwaiq payment."}</p>;
   }
 
+  // A cancelled order can't be moved again; only the refund is left to record.
+  if (order.status === "Cancelled") {
+    return <CancelledControls order={order} onSaved={onSaved} />;
+  }
+
   const changed = status !== order.status || tracking.trim() !== (order.trackingNumber || "");
 
   async function save() {
+    if (status === "Cancelled") {
+      const sure = window.confirm(
+        isArabic ? `إلغاء الطلب ${order.orderNumber}؟ ما يمكن التراجع عنه.` : `Cancel order ${order.orderNumber}? This can't be undone.`
+      );
+
+      if (!sure) {
+        return;
+      }
+    }
+
     setSaving(true);
     setNote("");
 
@@ -361,6 +381,60 @@ function OrderControls({ order, onSaved }) {
       </button>
       {note ? <span className="muted">{note}</span> : null}
     </div>
+  );
+}
+
+function CancelledControls({ order, onSaved }) {
+  const [saving, setSaving] = useState(false);
+  const [note, setNote] = useState("");
+  const amount = formatMoney(order.total, order.currency);
+
+  async function markRefunded() {
+    const sure = window.confirm(
+      isArabic
+        ? `تأكد إنك رجّعت ${amount} للعميل من تطبيق طويق. تسجّل الاسترجاع الحين؟`
+        : `Have you sent ${amount} back from the Tuwaiq app? Record the refund now?`
+    );
+
+    if (!sure) {
+      return;
+    }
+
+    setSaving(true);
+    setNote("");
+
+    try {
+      const response = await updateAdminOrder(order.orderNumber, { refundDone: true });
+      onSaved(response.data);
+    } catch (error) {
+      setNote(errorMessage(error, isArabic ? "ما انحفظ. حاول مرة ثانية." : "Not saved. Try again."));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (order.needsRefund) {
+    return (
+      <div className="inline-row" style={{ marginTop: 12, gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+        <b style={{ color: "#d33" }}>{isArabic ? `مطلوب إرجاع ${amount}` : `Refund due: ${amount}`}</b>
+        <button type="button" className="primary compact" onClick={markRefunded} disabled={saving}>
+          {saving ? (isArabic ? "جاري الحفظ…" : "Saving…") : isArabic ? "تم الاسترجاع" : "Refund sent"}
+        </button>
+        {note ? <span className="muted">{note}</span> : null}
+      </div>
+    );
+  }
+
+  return (
+    <p className="muted" style={{ marginTop: 12 }}>
+      {order.refundedAt
+        ? isArabic
+          ? `ملغي · تم إرجاع ${amount}`
+          : `Cancelled · ${amount} refunded`
+        : isArabic
+          ? "ملغي · ما فيه مبلغ يرجع (دفع عند الاستلام)"
+          : "Cancelled · nothing to refund (cash on delivery)"}
+    </p>
   );
 }
 

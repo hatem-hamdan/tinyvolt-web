@@ -99,6 +99,11 @@ export function requestReturn(orderNumber, body) {
   return api.post(`/api/orders/${encodeURIComponent(orderNumber)}/returns`, body);
 }
 
+// body: { phone?, key? }. A signed-in owner needs neither.
+export function cancelOrder(orderNumber, body) {
+  return api.post(`/api/orders/${encodeURIComponent(orderNumber)}/cancel`, body);
+}
+
 export function getAdminReturns() {
   return api.get("/api/admin/returns");
 }
@@ -185,7 +190,7 @@ export function getAdminOrders() {
   return api.get("/api/admin/orders");
 }
 
-// body: { status?, trackingNumber? }. Leave a field out to keep it as it is.
+// body: { status?, trackingNumber?, refundDone? }. Leave a field out to keep it as it is.
 export function updateAdminOrder(orderNumber, body) {
   return api.patch(`/api/admin/orders/${encodeURIComponent(orderNumber)}`, body);
 }
