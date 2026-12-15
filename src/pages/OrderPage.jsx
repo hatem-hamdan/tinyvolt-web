@@ -117,7 +117,20 @@ export function OrderPage() {
         {t("Your orders")}
       </Link>
 
-      {justPlaced ? (
+      {justPlaced && session ? (
+        // Signed in: the order is already in the account, so no link to keep.
+        <div className="guest-keep-box" role="status">
+          <span className="pay-notice-badge">{tx("Order received", "تم استلام الطلب")}</span>
+          <p>
+            {tx(
+              "Your order is saved in your account. Open it from My orders on any device.",
+              "طلبك محفوظ في حسابك، وتلقاه في \"طلباتي\" من أي جهاز."
+            )}
+          </p>
+        </div>
+      ) : null}
+
+      {justPlaced && !session ? (
         <div className="guest-keep-box" role="status">
           <span className="pay-notice-badge">{tx("Order received", "تم استلام الطلب")}</span>
           <h3>{tx("Save your order link", "احفظ رابط طلبك")}</h3>
@@ -201,7 +214,7 @@ export function OrderPage() {
         <span>{formatOrderTotal(order)}</span>
       </div>
       <OrderActions order={order} onDone={setOrder} />
-      {!justPlaced && order.accessKey ? (
+      {!justPlaced && !session && order.accessKey ? (
         <div className="return-box">
           <h3>{tx("Order link", "رابط الطلب")}</h3>
           <p className="muted">{tx("Opens this order on any phone.", "يفتح هالطلب من أي جوال.")}</p>
