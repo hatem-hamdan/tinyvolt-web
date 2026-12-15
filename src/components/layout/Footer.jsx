@@ -3,8 +3,8 @@ import { t, tx } from "../../i18n";
 
 const PHONE = "+966 56 678 6181";
 const WHATSAPP = "https://wa.me/966566786181";
-const MOTHEQ_URL =
-  "https://eauthenticate.saudibusiness.gov.sa/certificate-details/0000343779?vt=1.WGT.1795678992.gR8Cz30fnUXD.QdZpXs1grfsYuH25QCQkBfYWjvnSXlW4C5hK9MvKPMo";
+const SEAL_URL =
+  "https://eauthenticate.saudibusiness.gov.sa/EAuthSealApi/seal?token=T25xSHhzRFhNSFJHYisrbW9RTU45QT09&lang=ar&pos=bottom";
 
 export function Footer() {
   return (
@@ -51,18 +51,20 @@ export function Footer() {
       </div>
 
       <div className="footer-trust">
-        <a
-          className="footer-motheq"
-          href={MOTHEQ_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={tx("View official store verification", "عرض توثيق المتجر الرسمي")}
-        >
-          <img src="/images/motheq-badge.png" alt={tx("Verified store", "متجر موثق")} width="220" height="52" loading="lazy" />
+        <div className="footer-motheq">
+          {/* The official Saudi Business Center seal, the same one as in the corner.
+              It opens the certificate with a fresh link each time; a saved link expires. */}
+          <iframe
+            src={SEAL_URL}
+            title={tx("Verified store", "متجر موثق")}
+            loading="lazy"
+            scrolling="no"
+            style={{ border: 0, width: 127, height: 44, maxWidth: "100%" }}
+          />
           <span className="footer-motheq-hint">
             {tx("Click to view the official store verification.", "اضغط لعرض توثيق المتجر الرسمي.")}
           </span>
-        </a>
+        </div>
       </div>
 
       <div className="footer-copy">© 2026 NexuvoSaudi — {tx("All rights reserved.", "جميع الحقوق محفوظة.")}</div>
