@@ -100,7 +100,9 @@ export const ARABIC_SAR_MINI = 99;
 export const ARABIC_PRODUCT_SAR = ARABIC_SAR_2000;
 export const ARABIC_SHIPPING_SAR = 0;
 export const ARABIC_COD_SHIPPING_SAR = 8;
-export const ARABIC_BUNDLE_OFF = 25;
+// Tuwaiq's fee, passed to the customer on online payment. Same value in OrderService.TuwaiqFeeSar.
+export const ARABIC_TUWAIQ_FEE_SAR = 1.45;
+export const ARABIC_BUNDLE_OFF = 19;
 
 export function formatMoney(amount, currency) {
   if (isArabic || currency === "SAR") {
@@ -188,6 +190,11 @@ export function formatOrderLine(item, currency) {
   }
 
   return formatMoney(item.lineTotal, currency);
+}
+
+// For TuwaiqPay orders the server keeps Tuwaiq's fee in shippingAmount (delivery itself is free).
+export function shippingLabel(order) {
+  return order?.paymentMethod === "TuwaiqPay" ? "رسوم خدمة الدفع" : null;
 }
 
 export function formatOrderShipping(order) {

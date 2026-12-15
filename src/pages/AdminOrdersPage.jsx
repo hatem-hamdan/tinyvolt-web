@@ -130,7 +130,7 @@ export function AdminOrdersPage() {
               </div>
             ))}
             <div className="small">
-              {t("Shipping")}: {Number(order.shippingAmount) ? formatMoney(order.shippingAmount, order.currency) : t("Free")}
+              {order.paymentMethod === "TuwaiqPay" ? "رسوم خدمة الدفع" : t("Shipping")}: {Number(order.shippingAmount) ? formatMoney(order.shippingAmount, order.currency) : t("Free")}
             </div>
             <div>
               {t("Total")}: {formatMoney(order.total, order.currency)}

@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { errorMessage } from "../../api/client";
 import { confirmTuwaiqPay, createCodOrder, rememberLastOrder, startTuwaiqPay } from "../../api/orderApi";
 import { useStore } from "../../context/StoreContext";
-import { ARABIC_COD_SHIPPING_SAR, formatMoney } from "../../data/catalog";
+import { ARABIC_COD_SHIPPING_SAR, ARABIC_TUWAIQ_FEE_SAR, formatMoney } from "../../data/catalog";
 import { contentId, readSnapClick, readSnapCookie, readTtclid, readTtp, trackTikTok } from "../../tiktok";
 import { t, tx } from "../../i18n";
 import { WaitScreen } from "../Spinner";
@@ -153,7 +153,7 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
           disabled={Boolean(busy)}
         >
           <span className="pay-method-title">{tx("Pay online", "دفع إلكتروني")}</span>
-          <span className="pay-method-note">{tx("Free delivery · Visa / mada / Mastercard", "توصيل مجاني · فيزا / مدى / ماستركارد")}</span>
+          <span className="pay-method-note">{tx("Free delivery · Visa / mada / Mastercard", `توصيل مجاني · رسوم خدمة ${ARABIC_TUWAIQ_FEE_SAR} ر.س · فيزا / مدى / ماستركارد`)}</span>
         </button>
         <button
           type="button"

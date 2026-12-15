@@ -4,7 +4,7 @@ import { cancelOrder, getOrder, orderLink, readSavedOrders, requestReturn, track
 import { errorMessage } from "../api/client";
 import { Spinner } from "../components/Spinner";
 import { useStore } from "../context/StoreContext";
-import { connectorLabel, formatOrderLine, formatOrderShipping, formatOrderTotal } from "../data/catalog";
+import { connectorLabel, formatOrderLine, formatOrderShipping, formatOrderTotal, shippingLabel } from "../data/catalog";
 import { t, tx } from "../i18n";
 
 const STEPS = ["Placed", "Preparing", "Shipped", "Delivered"];
@@ -193,7 +193,7 @@ export function OrderPage() {
         {order.postalCode && order.postalCode !== "00000" ? ` ${order.postalCode}` : ""}, {t(order.country)}
       </p>
       <div className="total-row" style={{ fontWeight: 400, fontSize: 14 }}>
-        <span className="small">{t("Shipping")}</span>
+        <span className="small">{shippingLabel(order) || t("Shipping")}</span>
         <b>{formatOrderShipping(order) || t("Free")}</b>
       </div>
       <div className="total-row">

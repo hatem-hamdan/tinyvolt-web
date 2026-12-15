@@ -203,7 +203,7 @@ export function AdminDashboardPage() {
                   .join(" · ")}
               />
               <Row
-                label={t("Shipping")}
+                label={order.paymentMethod === "TuwaiqPay" ? "رسوم خدمة الدفع" : t("Shipping")}
                 value={Number(order.shippingAmount) ? formatMoney(order.shippingAmount, order.currency) : t("Free")}
               />
               <Row label={t("Date")} value={formatWhen(order.createdAt)} />

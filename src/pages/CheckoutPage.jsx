@@ -3,7 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { PayPalSlot } from "../components/checkout/PayPalSlot";
 import { TamPaySlot } from "../components/checkout/TamPaySlot";
 import { useStore } from "../context/StoreContext";
-import { MINI_PRODUCT_NAME, PRODUCT_NAME, checkoutShippingCost, connectorLabel, findVariant, formatMoney, limitedCopy, productThumb, stockOf, unitPrice } from "../data/catalog";
+import { ARABIC_TUWAIQ_FEE_SAR, MINI_PRODUCT_NAME, PRODUCT_NAME, checkoutShippingCost, connectorLabel, findVariant, formatMoney, limitedCopy, productThumb, stockOf, unitPrice } from "../data/catalog";
 import { contentId, trackTikTok } from "../tiktok";
 import { isArabic, t, tx } from "../i18n";
 import { SearchSelect } from "../components/checkout/SearchSelect";
@@ -18,7 +18,8 @@ export function CheckoutPage() {
   stockRef.current = { cart, variants };
   const [payMethod, setPayMethod] = useState("card");
   const checkoutShipping = isArabic ? checkoutShippingCost(itemCount, currency, payMethod) : shipping;
-  const checkoutTotal = isArabic ? Math.max(0, itemsTotal - bundleOff + checkoutShipping) : amountDue;
+  const payFee = isArabic && payMethod === "card" ? ARABIC_TUWAIQ_FEE_SAR : 0;
+  const checkoutTotal = isArabic ? Math.max(0, itemsTotal - bundleOff + checkoutShipping) + payFee : amountDue;
   const [country, setCountry] = useState(isArabic ? "Saudi Arabia" : currency === "GBP" ? "United Kingdom" : "United States");
   const [saudiRegion, setSaudiRegion] = useState("");
   const [saudiCity, setSaudiCity] = useState("");
@@ -315,6 +316,12 @@ export function CheckoutPage() {
               <span>{t("Shipping")}</span>
               <b className={checkoutShipping ? undefined : "free-ship"}>{checkoutShipping ? formatMoney(checkoutShipping, currency) : t("Free")}</b>
             </div>
+            {payFee ? (
+              <div className="total-row summary-row">
+                <span>رسوم خدمة الدفع</span>
+                <b>{formatMoney(payFee, currency)}</b>
+              </div>
+            ) : null}
             {isArabic ? (
               checkoutShipping ? (
                 <p className="ship-unlocked">
@@ -506,7 +513,7 @@ export function CheckoutPage() {
               `One item ships for ${formatMoney(currency === "GBP" ? 5.5 : 7, currency)}. Two or more ship free.`,
               payMethod === "cod"
                 ? "الدفع عند الاستلام: توصيل 8 ر.س لجميع مناطق السعودية."
-                : "الدفع الإلكتروني: توصيل مجاني لجميع مناطق السعودية."
+                : `الدفع الإلكتروني: توصيل مجاني لجميع مناطق السعودية، ورسوم خدمة ${ARABIC_TUWAIQ_FEE_SAR} ر.س.`
             )}
           </p>
           <p className="small checkout-legal">
