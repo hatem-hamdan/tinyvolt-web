@@ -99,14 +99,16 @@ export const ARABIC_SAR_4000 = 79;
 export const ARABIC_SAR_MINI = 99;
 export const ARABIC_PRODUCT_SAR = ARABIC_SAR_2000;
 export const ARABIC_SHIPPING_SAR = 0;
-export const ARABIC_COD_SHIPPING_SAR = 8;
+export const ARABIC_COD_SHIPPING_SAR = 17;
 // Tuwaiq's fee, passed to the customer on online payment. Same value in OrderService.TuwaiqFeeSar.
 export const ARABIC_TUWAIQ_FEE_SAR = 1.45;
 export const ARABIC_BUNDLE_OFF = 19;
 
 export function formatMoney(amount, currency) {
   if (isArabic || currency === "SAR") {
-    return `${Math.round(Number(amount || 0))} ر.س`;
+    // Whole riyals stay whole (79); amounts with halalas keep them (1.45, 80.45).
+    const value = Math.round(Number(amount || 0) * 100) / 100;
+    return `${Number.isInteger(value) ? value : value.toFixed(2)} ر.س`;
   }
 
   const symbol = currency === "GBP" ? "£" : "$";

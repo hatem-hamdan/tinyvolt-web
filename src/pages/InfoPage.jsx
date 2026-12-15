@@ -42,8 +42,8 @@ const PAGES = {
             "نوصّل لكل مناطق السعودية. التوصيل عادة من يومين إلى 4 أيام.",
           ],
           [
-            "Online payment: free delivery everywhere in Saudi Arabia. Cash on delivery: 8 SAR delivery.",
-            "الدفع الإلكتروني: توصيل مجاني لكل السعودية. الدفع عند الاستلام: توصيل 8 ر.س.",
+            "Online payment: free delivery everywhere in Saudi Arabia. Cash on delivery: 17 SAR delivery.",
+            "الدفع الإلكتروني: توصيل مجاني لكل السعودية. الدفع عند الاستلام: توصيل 17 ر.س.",
           ],
         ],
       },
@@ -112,8 +112,8 @@ const PAGES = {
         heading: ["Shipping", "الشحن"],
         paragraphs: [
           [
-            "We ship to every region in Saudi Arabia in about 2 to 4 days. Online payment: free delivery. Cash on delivery: 8 SAR.",
-            "نوصّل لكل مناطق السعودية خلال 2 إلى 4 أيام تقريباً. الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: 8 ر.س.",
+            "We ship to every region in Saudi Arabia in about 2 to 4 days. Online payment: free delivery. Cash on delivery: 17 SAR.",
+            "نوصّل لكل مناطق السعودية خلال 2 إلى 4 أيام تقريباً. الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: 17 ر.س.",
           ],
         ],
       },

@@ -261,8 +261,8 @@ export function CheckoutPage() {
       {isArabic ? (
         <p className="muted checkout-pay-hint">
           {tx(
-            "Online payment: free delivery. Cash on delivery: 8 SAR delivery.",
-            "الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: توصيل 8 ر.س."
+            "Online payment: free delivery. Cash on delivery: 17 SAR delivery.",
+            "الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: توصيل 17 ر.س."
           )}
         </p>
       ) : null}
@@ -326,8 +326,8 @@ export function CheckoutPage() {
               checkoutShipping ? (
                 <p className="ship-unlocked">
                   {tx(
-                    "Cash on delivery includes 8 SAR delivery. Switch to online payment for free delivery.",
-                    "الدفع عند الاستلام يشمل توصيل 8 ر.س. اختر الدفع الإلكتروني ليصير التوصيل مجاني."
+                    "Cash on delivery includes 17 SAR delivery. Switch to online payment for free delivery.",
+                    "الدفع عند الاستلام يشمل توصيل 17 ر.س. اختر الدفع الإلكتروني ليصير التوصيل مجاني."
                   )}
                 </p>
               ) : (
@@ -512,7 +512,7 @@ export function CheckoutPage() {
             {tx(
               `One item ships for ${formatMoney(currency === "GBP" ? 5.5 : 7, currency)}. Two or more ship free.`,
               payMethod === "cod"
-                ? "الدفع عند الاستلام: توصيل 8 ر.س لجميع مناطق السعودية."
+                ? "الدفع عند الاستلام: توصيل 17 ر.س لجميع مناطق السعودية."
                 : `الدفع الإلكتروني: توصيل مجاني لجميع مناطق السعودية، ورسوم خدمة ${ARABIC_TUWAIQ_FEE_SAR} ر.س.`
             )}
           </p>
