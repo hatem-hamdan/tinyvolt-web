@@ -12,16 +12,16 @@ const PAGES = {
       {
         paragraphs: [
           [
-            "NexuvoSaudi is a Saudi store. We sell a tiny 1500mAh emergency charger that clips to your keys.",
-            "NexuvoSaudi متجر سعودي. نبيع شاحن طوارئ 1500mAh يتعلق في مفاتيحك.",
+            "NexuvoSaudi is a Saudi store. We sell a keychain power bank in 2000 and 4000 mAh, with Lightning and USB-C cables built in.",
+            "NexuvoSaudi متجر سعودي. نبيع باور بانك ميدالية بسعة 2000 و4000mAh، فيه كيبل Lightning وكيبل USB-C مدمجين، ويتعلق في مفاتيحك.",
           ],
           [
             "We started it because phones die when you are out, and a big power bank stays at home. This one stays on your keys.",
             "سويناه لأن الجوال يطفئ وأنت برا، والشاحن الكبير يبقى في البيت. هذا يبقى مع مفاتيحك.",
           ],
           [
-            "We ship to every region in Saudi Arabia. Pay the courier when it arrives.",
-            "نوصّل لكل مناطق السعودية. تدفع للمندوب عند وصول الطلب.",
+            "We ship to every region in Saudi Arabia. Pay online with Tuwaiq Pay, or pay the courier when it arrives.",
+            "نوصّل لكل مناطق السعودية. تدفع إلكترونياً عن طريق طويق باي، أو عند الاستلام للمندوب.",
           ],
           [
             "Questions or an order issue? Message us on WhatsApp.",
@@ -53,6 +53,23 @@ const PAGES = {
   "returns-policy": {
     title: ["Returns & exchange", "الاسترجاع والاستبدال"],
     sections: [
+      {
+        heading: ["Cancelling an order", "إلغاء الطلب"],
+        paragraphs: [
+          [
+            "You can cancel from your order page while it is \"Placed\" or \"Preparing\", before it ships.",
+            "تقدر تلغي طلبك من صفحة الطلب وهو \"تم الطلب\" أو \"قيد التجهيز\"، يعني قبل ما ينشحن.",
+          ],
+          [
+            "If you paid online, we send the amount back to you. Cash on delivery orders have nothing to refund.",
+            "لو دفعت إلكترونياً، نرجّع لك المبلغ. ولو اخترت الدفع عند الاستلام، ما فيه مبلغ يرجع لأنك ما دفعت.",
+          ],
+          [
+            "Once the order has shipped it cannot be cancelled.",
+            "بعد ما ينشحن الطلب، ما يمكن إلغاؤه.",
+          ],
+        ],
+      },
       {
         heading: ["Window", "المدة"],
         paragraphs: [
@@ -103,8 +120,8 @@ const PAGES = {
             "بإنشاء الطلب توافق على هالشروط وسياسة الاسترجاع عندنا.",
           ],
           [
-            "In Saudi Arabia you pay the courier on delivery (cash on delivery).",
-            "داخل السعودية الدفع عند الاستلام للمندوب.",
+            "Pay online with Tuwaiq Pay (Visa, mada, Mastercard) with a 1.45 SAR service fee and free delivery, or pay the courier on delivery with 17 SAR delivery.",
+            "طرق الدفع: دفع إلكتروني عن طريق طويق باي (فيزا، مدى، ماستركارد) برسوم خدمة 1.45 ر.س وتوصيل مجاني، أو دفع عند الاستلام للمندوب وتوصيل 17 ر.س.",
           ],
         ],
       },
@@ -118,11 +135,28 @@ const PAGES = {
         ],
       },
       {
+        heading: ["Cancelling an order", "إلغاء الطلب"],
+        paragraphs: [
+          [
+            "You can cancel from your order page while it is \"Placed\" or \"Preparing\", before it ships.",
+            "تقدر تلغي طلبك من صفحة الطلب وهو \"تم الطلب\" أو \"قيد التجهيز\"، يعني قبل ما ينشحن.",
+          ],
+          [
+            "If you paid online, we send the amount back to you. Cash on delivery orders have nothing to refund.",
+            "لو دفعت إلكترونياً، نرجّع لك المبلغ. ولو اخترت الدفع عند الاستلام، ما فيه مبلغ يرجع لأنك ما دفعت.",
+          ],
+          [
+            "Once the order has shipped it cannot be cancelled.",
+            "بعد ما ينشحن الطلب، ما يمكن إلغاؤه.",
+          ],
+        ],
+      },
+      {
         heading: ["Product use", "استخدام المنتج"],
         paragraphs: [
           [
-            "This is an emergency keychain charger. Follow normal battery care. Do not open, crush, or expose it to water or extreme heat.",
-            "هذا شاحن طوارئ للمفاتيح. اعتنِ بالبطارية بشكل طبيعي. لا تفتحه ولا تكسّره ولا تعرضه للماء أو الحر الشديد.",
+            "This is a keychain power bank. Follow normal battery care. Do not open, crush, or expose it to water or extreme heat.",
+            "هذا باور بانك ميدالية. اعتنِ بالبطارية بشكل طبيعي. لا تفتحه ولا تكسّره ولا تعرضه للماء أو الحر الشديد.",
           ],
         ],
       },
