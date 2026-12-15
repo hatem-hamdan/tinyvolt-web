@@ -183,6 +183,11 @@ export function getAdminOrders() {
 }
 
 // body: { status?, trackingNumber?, refundDone? }. Leave a field out to keep it as it is.
+// Sends the order to Mapit and books the carrier (J&T by default).
+export function shipAdminOrder(orderNumber) {
+  return api.post(`/api/admin/orders/${encodeURIComponent(orderNumber)}/ship`);
+}
+
 export function updateAdminOrder(orderNumber, body) {
   return api.patch(`/api/admin/orders/${encodeURIComponent(orderNumber)}`, body);
 }

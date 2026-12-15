@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { errorMessage } from "../api/client";
-import { getAdminActivity, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, updateAdminOrder } from "../api/orderApi";
+import { getAdminActivity, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, shipAdminOrder, updateAdminOrder } from "../api/orderApi";
 import { Spinner } from "../components/Spinner";
 import { useStore } from "../context/StoreContext";
 import { connectorLabel, formatMoney } from "../data/catalog";
@@ -208,6 +208,10 @@ export function AdminDashboardPage() {
               />
               <Row label={t("Date")} value={formatWhen(order.createdAt)} />
             </dl>
+            <ShipmentBox
+              order={order}
+              onSaved={(saved) => setOrders((current) => current.map((row) => (row.orderNumber === saved.orderNumber ? saved : row)))}
+            />
             <OrderControls
               order={order}
               onSaved={(saved) => setOrders((current) => current.map((row) => (row.orderNumber === saved.orderNumber ? saved : row)))}
@@ -317,6 +321,93 @@ const STATUS_OPTIONS = [
 ];
 
 // Status + tracking number editor shown under each order card.
+// Shipment through Mapit: status, the "create shipment" button, the waybill and errors.
+const SHIPMENT_LABELS = {
+  CREATED: "انطلبت الشحنة، بانتظار رد شركة الشحن",
+  AWAITING_PICKUP: "بانتظار المندوب يستلمها",
+  CURRENTLY_SHIPPING: "في الطريق للعميل",
+  DELIVERED: "وصلت للعميل",
+  RETURNED: "رجعت لك",
+  CANCELED: "انلغت الشحنة",
+  FAILED: "فشلت الشحنة",
+  ERROR: "ما انعملت الشحنة",
+};
+
+function ShipmentBox({ order, onSaved }) {
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const state = order.shipmentStatus;
+  const canShip =
+    (order.status === "Placed" || order.status === "Preparing") &&
+    (!state || state === "ERROR" || state === "FAILED" || state === "CANCELED");
+
+  if (order.status === "Pending" || (order.status === "Cancelled" && !state)) {
+    return null;
+  }
+
+  async function ship() {
+    if (busy) {
+      return;
+    }
+
+    setBusy(true);
+    setNote("");
+
+    try {
+      const response = await shipAdminOrder(order.orderNumber);
+      onSaved(response.data);
+    } catch (error) {
+      const saved = error?.response?.data?.order;
+
+      if (saved) {
+        onSaved(saved);
+      }
+
+      setNote(errorMessage(error, "ما انعملت الشحنة."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const bad = state === "ERROR" || state === "FAILED" || state === "RETURNED";
+
+  return (
+    <div style={{ marginTop: 12, padding: 10, borderRadius: 10, border: `1px solid ${bad ? "#d33" : "var(--line, #ddd)"}` }}>
+      <div className="small" style={{ fontWeight: 700, marginBottom: 6 }}>
+        🚚 الشحن{order.shipmentCompany ? ` · ${order.shipmentCompany}` : ""}
+      </div>
+      {state ? (
+        <p className="small" style={{ margin: "0 0 6px", color: bad ? "#d33" : undefined }}>
+          {SHIPMENT_LABELS[state] || state}
+        </p>
+      ) : null}
+      {order.shipmentError ? (
+        <p className="small" style={{ margin: "0 0 6px", color: "#d33" }}>
+          {order.shipmentError}
+        </p>
+      ) : null}
+      <div className="inline-row" style={{ gap: 8, flexWrap: "wrap" }}>
+        {canShip ? (
+          <button type="button" className="primary compact" onClick={ship} disabled={busy}>
+            {busy ? "جاري إنشاء الشحنة…" : state ? "حاول مرة ثانية" : "إنشاء شحنة"}
+          </button>
+        ) : null}
+        {order.awbUrl ? (
+          <a className="ghost compact" href={order.awbUrl} target="_blank" rel="noreferrer">
+            🖨️ اطبع البوليصة
+          </a>
+        ) : null}
+        {order.trackingUrl ? (
+          <a className="ghost compact" href={order.trackingUrl} target="_blank" rel="noreferrer">
+            تتبّع الشحنة
+          </a>
+        ) : null}
+      </div>
+      {note && note !== order.shipmentError ? <p className="small" style={{ margin: "6px 0 0", color: "#d33" }}>{note}</p> : null}
+    </div>
+  );
+}
+
 function OrderControls({ order, onSaved }) {
   const [status, setStatus] = useState(order.status);
   const [tracking, setTracking] = useState(order.trackingNumber || "");
