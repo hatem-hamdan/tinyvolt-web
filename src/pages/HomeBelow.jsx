@@ -21,6 +21,11 @@ const SPECS = [
   ["Size", "Pocket-sized"],
 ];
 
+// The colors the store sells, e.g. "أسود · أبيض".
+function colorList(variants) {
+  return [...new Set((variants || []).map((variant) => variant.color))].map((color) => t(color)).join(" · ");
+}
+
 export function HomeBelow() {
   const { variants, currency, productName } = useStore();
   const fromPrice = variants.length ? Math.min(...variants.map((variant) => unitPrice(variant, currency))) : 0;
@@ -86,7 +91,7 @@ export function HomeBelow() {
         {SPECS.map(([label, value]) => (
           <div className="spec-row" key={label}>
             <span>{t(label)}</span>
-            <b>{label === "Colors" ? stockSummary(variants) : t(value)}</b>
+            <b>{label === "Colors" ? colorList(variants) : t(value)}</b>
           </div>
         ))}
       </div>
