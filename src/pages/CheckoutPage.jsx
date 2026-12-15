@@ -211,6 +211,8 @@ export function CheckoutPage() {
       phone: order.phone,
       region: order.region,
       addressLine: isArabic && order.district ? `${order.district}، ${order.addressLine}` : order.addressLine,
+      // Also sent alone: the shipping company needs the district apart from the street.
+      district: isArabic ? order.district : undefined,
       city: order.city,
       postalCode: order.postalCode || (isArabic ? "00000" : order.postalCode),
       country: order.country,
