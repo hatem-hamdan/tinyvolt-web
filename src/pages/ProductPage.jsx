@@ -160,6 +160,7 @@ export function ProductPage() {
             options={capacities}
             onChange={setCapacity}
             isSoldOut={(option) => !inStock(variants, color, option)}
+            badgeFor={(option) => (!isMini && option === "4000 mAh" ? "⭐ الأفضل قيمة" : null)}
           />
           <QuantityPicker quantity={quantity} onChange={setQuantity} disabled={!available} max={Math.max(stock, 1)} />
           <button

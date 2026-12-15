@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Defer } from "../components/Defer";
 import { SocialProof } from "../components/store/SocialProof";
 import { useStore } from "../context/StoreContext";
-import { ARABIC_SAR_2000, HERO_IMAGE, stockSummary, unitPrice } from "../data/catalog";
+import { HERO_IMAGE, stockSummary, unitPrice } from "../data/catalog";
 import { isArabic, t, tx } from "../i18n";
 import { contentId, trackTikTok } from "../tiktok";
 
@@ -15,7 +15,10 @@ export function HomePage() {
   const viewed = useRef(false);
   const photoSlot = useRef(null);
   const jumpDown = ["#features", "#specs", "#reviews", "#faq"].includes(location.hash);
-  const fromPrice = variants.length ? Math.min(...variants.map((variant) => unitPrice(variant, currency))) : 0;
+  // Lowest price among what can still be ordered (once the 2000 sells out this becomes the 4000's).
+  const available = variants.filter((variant) => Number(variant.stock) > 0);
+  const priced = available.length ? available : variants;
+  const fromPrice = priced.length ? Math.min(...priced.map((variant) => unitPrice(variant, currency))) : 0;
 
   useEffect(() => {
     if (viewed.current || !variants.length || !Number.isFinite(fromPrice) || fromPrice <= 0) {
@@ -89,7 +92,7 @@ export function HomePage() {
         <div className="hero-copy">
           <div className="eyebrow">{t("POCKET POWER")}</div>
           <h1>{t("Power that clips to your keys.")}</h1>
-          {isArabic ? <div style={{ marginTop: 8, fontSize: 26, fontWeight: 800, color: "var(--accent)" }}>من {ARABIC_SAR_2000} ر.س</div> : null}
+          {isArabic && fromPrice > 0 ? <div style={{ marginTop: 8, fontSize: 26, fontWeight: 800, color: "var(--accent)" }}>من {fromPrice} ر.س</div> : null}
         </div>
         <div className="hero-photo" ref={photoSlot} />
         <div className="hero-actions">

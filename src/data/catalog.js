@@ -232,12 +232,16 @@ export function findVariant(variants, color, capacity) {
   return variants.find((variant) => variant.color === color && variant.capacity === capacity) || null;
 }
 
-export function stockOf() {
-  return ORDER_CAP;
+// Pieces the customer can still order of this color + capacity: the real stock
+// from the server, capped at ORDER_CAP per order. 0 means sold out.
+export function stockOf(variants, color, capacity) {
+  const variant = findVariant(variants || [], color, capacity);
+  const stock = Number(variant?.stock ?? 0);
+  return Math.max(0, Math.min(stock, ORDER_CAP));
 }
 
-export function inStock() {
-  return true;
+export function inStock(variants, color, capacity) {
+  return stockOf(variants, color, capacity) > 0;
 }
 
 export function limitedCopy() {

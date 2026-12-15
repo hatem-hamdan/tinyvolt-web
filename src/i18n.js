@@ -253,6 +253,7 @@ const AR = {
   "1500mAh · Type-C Lightning or Type-C": "1500mAh · لايتنينج أو تايب سي",
   Quantity: "الكمية",
   "Sold out": "نفدت الكمية",
+  "This item just sold out.": "للأسف هذي القطعة نفدت للتو. اختر سعة أو لون ثاني.",
   "2000 mAh and 4000 mAh, side by side. Sound is off until you tap the speaker.": "2000 mAh و 4000 mAh جنب بعض. الصوت مقفل لين تضغط على السماعة.",
   "Keychain Power Bank": "باور بانك ميدالية",
 
