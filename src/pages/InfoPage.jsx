@@ -71,6 +71,19 @@ const PAGES = {
         ],
       },
       {
+        heading: ["Refunds", "استرداد المبلغ"],
+        paragraphs: [
+          [
+            "Online payment: the amount goes back to the same card you paid with. When it shows in your account depends on your bank.",
+            "الدفع الإلكتروني: يرجع المبلغ لنفس البطاقة اللي دفعت فيها. ووقت ظهوره في حسابك يعتمد على البنك.",
+          ],
+          [
+            "Cash on delivery: we refund by bank transfer. Send us your IBAN on WhatsApp.",
+            "الدفع عند الاستلام: نرجّع المبلغ بتحويل بنكي. أرسل لنا رقم الآيبان على الواتساب.",
+          ],
+        ],
+      },
+      {
         heading: ["Window", "المدة"],
         paragraphs: [
           [
@@ -148,6 +161,19 @@ const PAGES = {
           [
             "Once the order has shipped it cannot be cancelled.",
             "بعد ما ينشحن الطلب، ما يمكن إلغاؤه.",
+          ],
+        ],
+      },
+      {
+        heading: ["Refunds", "استرداد المبلغ"],
+        paragraphs: [
+          [
+            "Online payment: the amount goes back to the same card you paid with. When it shows in your account depends on your bank.",
+            "الدفع الإلكتروني: يرجع المبلغ لنفس البطاقة اللي دفعت فيها. ووقت ظهوره في حسابك يعتمد على البنك.",
+          ],
+          [
+            "Cash on delivery: we refund by bank transfer. Send us your IBAN on WhatsApp.",
+            "الدفع عند الاستلام: نرجّع المبلغ بتحويل بنكي. أرسل لنا رقم الآيبان على الواتساب.",
           ],
         ],
       },
