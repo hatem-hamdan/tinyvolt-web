@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { t, tx } from "../../i18n";
 
-const PHONE = "+966 56 295 6209";
-const WHATSAPP = "https://wa.me/966562956209";
+const PHONE = "+966 56 678 6181";
+const WHATSAPP = "https://wa.me/966566786181";
 const MOTHEQ_URL =
   "https://eauthenticate.saudibusiness.gov.sa/certificate-details/0000343779?vt=1.WGT.1795678992.gR8Cz30fnUXD.QdZpXs1grfsYuH25QCQkBfYWjvnSXlW4C5hK9MvKPMo";
 

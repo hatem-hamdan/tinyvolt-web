@@ -2,7 +2,7 @@ import { useLocation } from "react-router-dom";
 import { useStore } from "../../context/StoreContext";
 import { isArabic } from "../../i18n";
 
-const WHATSAPP_NUMBER = "966562956209";
+const WHATSAPP_NUMBER = "966566786181";
 const WHATSAPP_TEXT = "السلام عليكم، أبي أطلب شاحن NexuvoSaudi الميدالية.";
 
 export function WhatsAppButton() {

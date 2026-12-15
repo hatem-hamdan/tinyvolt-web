@@ -2,8 +2,8 @@ import { Link, Navigate, useLocation } from "react-router-dom";
 import { arrivalLine } from "../data/delivery";
 import { t, tx } from "../i18n";
 
-const WHATSAPP = "https://wa.me/966562956209";
-const PHONE = "+966 56 295 6209";
+const WHATSAPP = "https://wa.me/966566786181";
+const PHONE = "+966 56 678 6181";
 
 const PAGES = {
   about: {
