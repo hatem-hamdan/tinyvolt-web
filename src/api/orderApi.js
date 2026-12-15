@@ -188,6 +188,11 @@ export function getMapitWebhook() {
   return api.get("/api/admin/orders/mapit-webhook");
 }
 
+// Free rehearsal on Mapit: no shipment, no charge, the order is not changed.
+export function testShipAdminOrder(orderNumber) {
+  return api.post(`/api/admin/orders/${encodeURIComponent(orderNumber)}/ship-test`);
+}
+
 // Sends the order to Mapit and books the carrier (J&T by default).
 export function shipAdminOrder(orderNumber) {
   return api.post(`/api/admin/orders/${encodeURIComponent(orderNumber)}/ship`);

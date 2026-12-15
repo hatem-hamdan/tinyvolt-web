@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { errorMessage } from "../api/client";
-import { getAdminActivity, getMapitWebhook, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, shipAdminOrder, updateAdminOrder } from "../api/orderApi";
+import { getAdminActivity, getMapitWebhook, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, shipAdminOrder, testShipAdminOrder, updateAdminOrder } from "../api/orderApi";
 import { Spinner } from "../components/Spinner";
 import { useStore } from "../context/StoreContext";
 import { connectorLabel, formatMoney } from "../data/catalog";
@@ -397,13 +397,33 @@ const SHIPMENT_LABELS = {
 function ShipmentBox({ order, onSaved }) {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
+  const [test, setTest] = useState(null);
+  const [testing, setTesting] = useState(false);
   const state = order.shipmentStatus;
   const canShip =
     (order.status === "Placed" || order.status === "Preparing") &&
     (!state || state === "ERROR" || state === "FAILED" || state === "CANCELED");
 
-  if (order.status === "Pending" || (order.status === "Cancelled" && !state)) {
+  if (order.status === "Pending") {
     return null;
+  }
+
+  async function runTest() {
+    if (testing) {
+      return;
+    }
+
+    setTesting(true);
+    setTest(null);
+
+    try {
+      const response = await testShipAdminOrder(order.orderNumber);
+      setTest(response.data);
+    } catch (error) {
+      setTest({ ok: false, steps: [{ ok: false, text: errorMessage(error, "ما قدرنا نسوي التجربة.") }] });
+    } finally {
+      setTesting(false);
+    }
   }
 
   async function ship() {
@@ -463,7 +483,34 @@ function ShipmentBox({ order, onSaved }) {
             تتبّع الشحنة
           </a>
         ) : null}
+        <button type="button" className="ghost compact" onClick={runTest} disabled={testing}>
+          {testing ? "جاري التجربة…" : "🧪 تجربة الشحن (ببلاش)"}
+        </button>
       </div>
+      {test ? (
+        <div className="small" style={{ marginTop: 8, padding: 8, borderRadius: 8, background: "rgba(0,0,0,0.04)" }}>
+          <b>{test.ok ? "✅ التجربة نجحت، الطلب جاهز للشحن" : "❌ فيه مشكلة"}</b>
+          {(test.steps || []).map((step, index) => (
+            <div key={index} style={{ color: step.ok ? undefined : "#d33" }}>
+              {step.ok ? "✔" : "✖"} {step.text}
+            </div>
+          ))}
+          {test.options?.length ? (
+            <details style={{ marginTop: 4 }}>
+              <summary>كل الشركات ({test.options.length})</summary>
+              {test.options.map((name) => (
+                <div key={name}>{name}</div>
+              ))}
+            </details>
+          ) : null}
+          {test.chosen ? (
+            <details style={{ marginTop: 4 }}>
+              <summary>تفاصيل الشركة المختارة (السعر وغيره)</summary>
+              <pre dir="ltr" style={{ whiteSpace: "pre-wrap", fontSize: 11, margin: 0 }}>{JSON.stringify(test.chosen, null, 2)}</pre>
+            </details>
+          ) : null}
+        </div>
+      ) : null}
       {note && note !== order.shipmentError ? <p className="small" style={{ margin: "6px 0 0", color: "#d33" }}>{note}</p> : null}
     </div>
   );
