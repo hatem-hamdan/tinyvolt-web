@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { errorMessage } from "../api/client";
-import { getAdminActivity, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, shipAdminOrder, updateAdminOrder } from "../api/orderApi";
+import { getAdminActivity, getMapitWebhook, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, shipAdminOrder, updateAdminOrder } from "../api/orderApi";
 import { Spinner } from "../components/Spinner";
 import { useStore } from "../context/StoreContext";
 import { connectorLabel, formatMoney } from "../data/catalog";
@@ -152,6 +152,8 @@ export function AdminDashboardPage() {
         <Stat label={t("Return requests")} value={openReturns} />
         <Stat label={t("Visitors")} value={visits.length} />
       </div>
+
+      <MapitWebhookBox />
 
       {message ? <p className="form-error">{message}</p> : null}
       {loading ? <Spinner label={t("Loading the admin board…")} /> : null}
@@ -321,6 +323,65 @@ const STATUS_OPTIONS = [
 ];
 
 // Status + tracking number editor shown under each order card.
+// What to paste in Mapit (الحساب ← الإعدادات ← Webhook) so shipment updates reach the store.
+// Hidden behind a button: the key is a secret.
+function MapitWebhookBox() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState("");
+
+  async function show() {
+    setError("");
+
+    try {
+      const response = await getMapitWebhook();
+      setData(response.data);
+    } catch (requestError) {
+      setError(errorMessage(requestError, "ما قدرنا نجيب بيانات الربط."));
+    }
+  }
+
+  async function copy(label, value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(label);
+      window.setTimeout(() => setCopied(""), 2000);
+    } catch {
+      setCopied("");
+    }
+  }
+
+  return (
+    <div style={{ margin: "0 0 16px", padding: 12, borderRadius: 12, border: "1px solid var(--line, #ddd)" }}>
+      <b>🔔 ربط إشعارات مابت</b>
+      <p className="small muted" style={{ margin: "4px 0 8px" }}>
+        في مابت: الحساب ← الإعدادات ← مربع Webhook. الصق الرابط في خانة URL، والمفتاح في خانة "رمز مرور API"، واضغط تأكيد.
+      </p>
+      {!data ? (
+        <button type="button" className="ghost compact" onClick={show}>
+          اعرض الرابط والمفتاح
+        </button>
+      ) : (
+        <div style={{ display: "grid", gap: 8 }}>
+          {[
+            ["الرابط (URL)", data.url],
+            ["المفتاح (رمز مرور API)", data.key],
+          ].map(([label, value]) => (
+            <div key={label} className="inline-row" style={{ gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+              <span className="small" style={{ minWidth: 150 }}>{label}</span>
+              <code dir="ltr" style={{ fontSize: 12, wordBreak: "break-all" }}>{value}</code>
+              <button type="button" className="ghost compact" onClick={() => copy(label, value)}>
+                {copied === label ? "انسخ ✓" : "نسخ"}
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+      {error ? <p className="form-error">{error}</p> : null}
+    </div>
+  );
+}
+
 // Shipment through Mapit: status, the "create shipment" button, the waybill and errors.
 const SHIPMENT_LABELS = {
   CREATED: "انطلبت الشحنة، بانتظار رد شركة الشحن",

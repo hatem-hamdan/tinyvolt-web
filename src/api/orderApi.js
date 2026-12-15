@@ -183,6 +183,11 @@ export function getAdminOrders() {
 }
 
 // body: { status?, trackingNumber?, refundDone? }. Leave a field out to keep it as it is.
+// The webhook URL and key to paste in Mapit's settings (admin only).
+export function getMapitWebhook() {
+  return api.get("/api/admin/orders/mapit-webhook");
+}
+
 // Sends the order to Mapit and books the carrier (J&T by default).
 export function shipAdminOrder(orderNumber) {
   return api.post(`/api/admin/orders/${encodeURIComponent(orderNumber)}/ship`);

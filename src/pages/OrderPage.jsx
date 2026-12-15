@@ -182,6 +182,11 @@ export function OrderPage() {
             <div>
               <b>{t(stepCopy(label, order)[0])}</b>
               <div className="small">{t(stepCopy(label, order)[1])}</div>
+              {label === "Shipped" && order.trackingUrl ? (
+                <a className="small" href={order.trackingUrl} target="_blank" rel="noreferrer">
+                  {tx("Track your parcel ↗", "تتبّع شحنتك ↗")}
+                </a>
+              ) : null}
             </div>
           </div>
         ))}
