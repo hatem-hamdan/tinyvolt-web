@@ -38,8 +38,8 @@ const PAGES = {
       {
         paragraphs: [
           [
-            "We deliver to every region in Saudi Arabia. Delivery usually takes 2 to 4 days.",
-            "نوصّل لكل مناطق السعودية. التوصيل عادة من يومين إلى 4 أيام.",
+            "We deliver to every region in Saudi Arabia. Delivery usually takes 1 to 5 days.",
+            "نوصّل لكل مناطق السعودية. التوصيل عادة من يوم إلى 5 أيام.",
           ],
           [
             "Online payment: free delivery everywhere in Saudi Arabia. Cash on delivery: 17 SAR delivery.",
@@ -142,8 +142,8 @@ const PAGES = {
         heading: ["Shipping", "الشحن"],
         paragraphs: [
           [
-            "We ship to every region in Saudi Arabia in about 2 to 4 days. Online payment: free delivery. Cash on delivery: 17 SAR.",
-            "نوصّل لكل مناطق السعودية خلال 2 إلى 4 أيام تقريباً. الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: 17 ر.س.",
+            "We ship to every region in Saudi Arabia in about 1 to 5 days. Online payment: free delivery. Cash on delivery: 17 SAR.",
+            "نوصّل لكل مناطق السعودية خلال 1 إلى 5 أيام تقريباً. الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: 17 ر.س.",
           ],
         ],
       },

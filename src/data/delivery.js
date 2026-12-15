@@ -18,8 +18,8 @@ function riyadhDay(daysAhead) {
 export function arrivalWindow() {
   const days = isArabic ? AR_DAYS : EN_DAYS;
   return {
-    startName: days[riyadhDay(2)],
-    endName: days[riyadhDay(4)],
+    startName: days[riyadhDay(1)],
+    endName: days[riyadhDay(5)],
   };
 }
 

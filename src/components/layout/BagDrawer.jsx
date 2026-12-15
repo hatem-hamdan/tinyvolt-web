@@ -92,7 +92,7 @@ export function BagDrawer() {
         {cart.length > 0 && isArabic ? (
           <p className="arrival-line">
             {arrivalLine()}
-            <span> · {tx("Delivery in 2–4 days", "التوصيل من يومين إلى 4 أيام")}</span>
+            <span> · {tx("Delivery in 1–5 days", "التوصيل من يوم إلى 5 أيام")}</span>
           </p>
         ) : null}
         {bundleOff ? (

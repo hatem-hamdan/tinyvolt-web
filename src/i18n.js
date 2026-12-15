@@ -266,7 +266,7 @@ const AR = {
   Subtotal: "المجموع",
   Qty: "الكمية",
   "Limited stock": "كمية محدودة",
-  "Delivery in 2–4 days": "التوصيل من يومين إلى 4 أيام",
+  "Delivery in 1–5 days": "التوصيل من يوم إلى 5 أيام",
   "Shipping fee is 15 SAR.": "التوصيل مجاني",
   "Shipping is free on this order.": "التوصيل مجاني على هذا الطلب",
   "Save on shipping": "وفّر رسوم الشحن",

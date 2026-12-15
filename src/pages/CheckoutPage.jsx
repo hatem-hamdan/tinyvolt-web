@@ -299,7 +299,7 @@ export function CheckoutPage() {
           })}
           <div className="summary-delivery">
             <b>{arrivalLine()}</b>
-            <span>{tx("Delivery in 2–4 days", "التوصيل من يومين إلى 4 أيام")}</span>
+            <span>{tx("Delivery in 1–5 days", "التوصيل من يوم إلى 5 أيام")}</span>
           </div>
           <div className="summary-totals">
             <div className="total-row summary-row">
