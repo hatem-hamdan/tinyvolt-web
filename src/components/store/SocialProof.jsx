@@ -3,7 +3,7 @@ import { FACTORY_RATING, FACTORY_REVIEWS, FACTORY_SOLD } from "../../data/catalo
 import { tx } from "../../i18n";
 import { Stars } from "./Stars";
 
-// The factory's real rating and sales, labelled as the factory's. The store's own sample
+// The product's real rating and sales worldwide (the factory's numbers), never shown as the store's own. The store's own sample
 // reviews and "bought" number stay off until real customers review (SHOW_REVIEWS).
 export function SocialProof({ centered = false }) {
   const { storefront } = useStore();
@@ -17,12 +17,12 @@ export function SocialProof({ centered = false }) {
       <span>
         <Stars value={FACTORY_RATING} />
         {FACTORY_RATING.toFixed(1)}{" "}
-        <span className="small">{tx(`${FACTORY_REVIEWS} factory reviews`, `${FACTORY_REVIEWS} تقييم للمصنّع`)}</span>
+        <span className="small">{tx(`${FACTORY_REVIEWS} reviews worldwide`, `${FACTORY_REVIEWS} تقييم عالمي`)}</span>
       </span>
       <span className="hot">
         {tx(
-          `📦 ${FACTORY_SOLD.toLocaleString("en-US")}+ sold by the factory`,
-          `📦 +${FACTORY_SOLD.toLocaleString("en-US")} قطعة مباعة من المصنّع`
+          `📦 35,000+ sold worldwide`,
+          `📦 +35,000 قطعة مباعة عالمياً`
         )}
       </span>
     </div>
