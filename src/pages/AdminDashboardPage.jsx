@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { errorMessage } from "../api/client";
 import { getAdminActivity, getMapitWebhook, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, shipAdminOrder, testShipAdminOrder, updateAdminOrder } from "../api/orderApi";
@@ -49,8 +49,24 @@ export function AdminDashboardPage() {
         }
       });
 
+    // Live board: new visits, bag adds and orders every 20 seconds, without a reload.
+    const timer = window.setInterval(() => {
+      Promise.all([getAdminOrders(), getAdminActivity()])
+        .then(([orderRes, activityRes]) => {
+          if (!active) {
+            return;
+          }
+
+          setOrders(orderRes.data || []);
+          setVisits(activityRes.data?.visits || []);
+          setCartEvents(activityRes.data?.cartEvents || []);
+        })
+        .catch(() => {});
+    }, 20000);
+
     return () => {
       active = false;
+      window.clearInterval(timer);
     };
   }, [session]);
 
@@ -152,6 +168,8 @@ export function AdminDashboardPage() {
         <Stat label={t("Return requests")} value={openReturns} />
         <Stat label={t("Visitors")} value={visits.length} />
       </div>
+
+      {!loading ? <LivePanel visits={visits} cartEvents={cartEvents} orders={orders} /> : null}
 
       <MapitWebhookBox />
 
@@ -323,6 +341,129 @@ const STATUS_OPTIONS = [
 ];
 
 // Status + tracking number editor shown under each order card.
+// Today's visitors, bag adds and orders (Riyadh day), and an alert with a beep when a new
+// one comes in. The owner's own devices are left out (the server marks them "mine").
+function LivePanel({ visits, cartEvents, orders }) {
+  const seen = useRef(null);
+  const [alerts, setAlerts] = useState([]);
+
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
+  const isToday = (value) => new Date(value).toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }) === today;
+
+  const realVisits = visits.filter((row) => !row.mine);
+  const realCarts = cartEvents.filter((row) => !row.mine);
+  // A purchase is an order that went through: paid online, or cash on delivery placed.
+  const realOrders = orders.filter((row) => row.status !== "Pending");
+
+  const counts = {
+    visits: realVisits.filter((row) => isToday(row.createdAt)).length,
+    carts: realCarts.filter((row) => isToday(row.createdAt)).length,
+    orders: realOrders.filter((row) => isToday(row.createdAt)).length,
+  };
+
+  useEffect(() => {
+    const ids = {
+      visits: new Set(realVisits.map((row) => row.visitID)),
+      carts: new Set(realCarts.map((row) => row.cartEventID)),
+      orders: new Set(realOrders.map((row) => row.orderNumber)),
+    };
+
+    // The first load only remembers what is already there.
+    if (!seen.current) {
+      seen.current = ids;
+      return;
+    }
+
+    const fresh = [];
+    realVisits.filter((row) => !seen.current.visits.has(row.visitID)).forEach(() => fresh.push("👀 زائر جديد دخل الموقع"));
+    realCarts
+      .filter((row) => !seen.current.carts.has(row.cartEventID))
+      .forEach((row) => fresh.push(`🛒 أحد أضاف للسلة: ${row.capacity || ""} ${row.color === "White" ? "أبيض" : "أسود"} × ${row.quantity}`));
+    realOrders
+      .filter((row) => !seen.current.orders.has(row.orderNumber))
+      .forEach((row) => fresh.push(`💰 طلب جديد ${row.orderNumber} · ${row.total} ر.س · ${row.paymentMethod === "COD" ? "دفع عند الاستلام" : "دفع إلكتروني"}`));
+
+    seen.current = ids;
+
+    if (fresh.length === 0) {
+      return;
+    }
+
+    const stamp = new Date().toLocaleTimeString("ar-SA", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" });
+    setAlerts((current) => [...fresh.map((text) => ({ text, stamp, key: `${stamp}-${Math.random()}` })), ...current].slice(0, 12));
+    beep(fresh.some((text) => text.startsWith("💰")) ? 3 : 1);
+    document.title = `(${fresh.length}) 🔔 لوحة التحكم`;
+  }, [visits, cartEvents, orders]);
+
+  useEffect(() => {
+    const reset = () => {
+      document.title = "NexuvoSaudi";
+    };
+
+    window.addEventListener("focus", reset);
+    return () => window.removeEventListener("focus", reset);
+  }, []);
+
+  const box = { flex: 1, padding: 12, borderRadius: 12, background: "var(--card)", border: "1px solid var(--line)", textAlign: "center" };
+
+  return (
+    <div style={{ margin: "0 0 16px" }}>
+      <div style={{ display: "flex", gap: 8 }}>
+        <div style={box}>
+          <div style={{ fontSize: 26, fontWeight: 800 }}>{counts.visits}</div>
+          <div className="small">👀 زوار اليوم</div>
+        </div>
+        <div style={box}>
+          <div style={{ fontSize: 26, fontWeight: 800 }}>{counts.carts}</div>
+          <div className="small">🛒 إضافة للسلة</div>
+        </div>
+        <div style={box}>
+          <div style={{ fontSize: 26, fontWeight: 800, color: "var(--accent)" }}>{counts.orders}</div>
+          <div className="small">💰 طلبات اليوم</div>
+        </div>
+      </div>
+      <p className="small muted" style={{ margin: "6px 0 0" }}>
+        يتحدث لحاله كل 20 ثانية · زياراتك أنت ما تنحسب · خل الصفحة مفتوحة عشان يجيك صوت التنبيه
+      </p>
+      {alerts.length ? (
+        <div style={{ marginTop: 8, display: "grid", gap: 6 }}>
+          {alerts.map((alert) => (
+            <div
+              key={alert.key}
+              className="small"
+              style={{ padding: "8px 10px", borderRadius: 10, background: alert.text.startsWith("💰") ? "#dcfce7" : "var(--card)", border: "1px solid var(--line)" }}
+            >
+              {alert.text} <span className="muted">· {alert.stamp}</span>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+// A short beep (three for an order). Browsers play it only after you clicked the page once.
+function beep(times) {
+  try {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    const audio = new Context();
+
+    for (let index = 0; index < times; index += 1) {
+      const tone = audio.createOscillator();
+      const gain = audio.createGain();
+      tone.frequency.value = 880;
+      gain.gain.value = 0.15;
+      tone.connect(gain);
+      gain.connect(audio.destination);
+      const start = audio.currentTime + index * 0.25;
+      tone.start(start);
+      tone.stop(start + 0.15);
+    }
+  } catch {
+    // No sound here: the alert still shows.
+  }
+}
+
 // What to paste in Mapit (الحساب ← الإعدادات ← Webhook) so shipment updates reach the store.
 // Hidden behind a button: the key is a secret.
 function MapitWebhookBox() {
