@@ -349,8 +349,8 @@ function ReturnBox({ order, onDone }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const returns = order.returns || [];
-  // 3 days count from delivery (older orders have no delivery date, so the order date is used).
-  const tooOld = Date.now() - new Date(order.deliveredAt || order.createdAt).getTime() > 3 * 24 * 60 * 60 * 1000;
+  // 7 days count from delivery (older orders have no delivery date, so the order date is used).
+  const tooOld = Date.now() - new Date(order.deliveredAt || order.createdAt).getTime() > 7 * 24 * 60 * 60 * 1000;
   const open = returns.some((row) => row.status === "Requested");
 
   async function submit(event) {
@@ -393,13 +393,13 @@ function ReturnBox({ order, onDone }) {
           {row.returnNumber} · {t(row.status)} · {row.reason}
         </p>
       ))}
-      {tooOld ? <p className="muted">{t("The 3-day return window for this order has closed.")}</p> : null}
+      {tooOld ? <p className="muted">{t("The 7-day return window for this order has closed.")}</p> : null}
       {open ? <p className="muted">{tx("We have your return request.", "استلمنا طلب الإرجاع.")}</p> : null}
       {!tooOld && !open ? (
         <form onSubmit={submit}>
-          <p className="muted">{tx("3 days from delivery. Manufacturing defects only. No return if it works.", "3 أيام من الاستلام. عيوب تصنيع فقط. ما فيه استرجاع إذا يشتغل.")}</p>
+          <p className="muted">{tx("7 days from delivery. A defect: we replace it. Changed your mind: unused and in its packaging, return shipping on you.", "7 أيام من الاستلام. إذا فيه عيب نستبدله. وإذا غيّرت رأيك: بشرط ما يكون مستخدم وبتغليفه، وشحن الإرجاع عليك.")}</p>
           <label className="field-label" htmlFor="return-reason">
-            {tx("Describe the defect", "صف العيب")}
+            {tx("Why are you returning it?", "سبب الإرجاع")}
           </label>
           <input id="return-reason" value={reason} onChange={(event) => setReason(event.target.value)} placeholder={t("A short reason")} />
           {error ? <p className="form-error">{error}</p> : null}

@@ -118,8 +118,8 @@ export function HomeBelow() {
         <summary>{tx("What is the return and exchange policy?", "ما هي سياسة الاسترجاع والاستبدال؟")}</summary>
         <p>
           {tx(
-            "3 days from delivery. Manufacturing defects only are replaced. Returns are not accepted if the product works. Full details on the returns page.",
-            "خلال 3 أيام من الاستلام. يُستبدل المنتج عند وجود عيب تصنيع فقط. لا يُقبل الاسترجاع إذا كان المنتج يعمل بشكل سليم. التفاصيل في صفحة السياسة."
+            "Within 7 days of delivery. A defect is replaced at our cost. Changed your mind? Return it unused in its packaging; the return shipping is on you. Full details on the returns page.",
+            "خلال 7 أيام من الاستلام. إذا فيه عيب نستبدله على حسابنا. وإذا غيّرت رأيك، رجّعه بدون استخدام وبتغليفه الأصلي، وشحن الإرجاع عليك. التفاصيل في صفحة السياسة."
           )}{" "}
           <a href="/returns-policy">{tx("Returns & exchange", "الاسترجاع والاستبدال")}</a>
         </p>

@@ -4,9 +4,9 @@
   --muted: #5d7169;
   --card: #ffffff;
   --line: #d5e4db;
-  --accent: #16a34a;
-  --accent-dark: #15803d;
-  --hot: #ea580c;
+  --accent: #15803d;
+  --accent-dark: #166534;
+  --hot: #c2410c;
   --star: #f59e0b;
   --danger: #dc2626;
   --price: #15803d;
@@ -2517,4 +2517,41 @@ a.order-card:hover .order-card-action {
   .site-footer-inner {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Touch targets: small buttons and footer links get room for a thumb (mobile). */
+.compact {
+  min-height: 36px;
+}
+
+.currency button {
+  min-height: 32px;
+  min-width: 40px;
+}
+
+.footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+/* Trust row under the add-to-bag button. */
+.trust-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.trust-row span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
 }

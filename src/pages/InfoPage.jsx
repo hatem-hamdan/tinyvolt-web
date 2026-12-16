@@ -87,8 +87,8 @@ const PAGES = {
         heading: ["Window", "المدة"],
         paragraphs: [
           [
-            "You have 3 days from delivery to report a defect or damage.",
-            "عندك 3 أيام من استلام الطلب عشان تبلغ عن عيب أو تلف.",
+            "You have 7 days from delivery to ask for a return.",
+            "عندك 7 أيام من استلام الطلب عشان تطلب الإرجاع.",
           ],
         ],
       },
@@ -102,11 +102,11 @@ const PAGES = {
         ],
       },
       {
-        heading: ["We do not accept", "ما نقبل"],
+        heading: ["Changed your mind", "إذا غيّرت رأيك"],
         paragraphs: [
           [
-            "Change of mind, or a product that works as expected.",
-            "تغيّر الرأي، أو منتج يشتغل بشكل سليم.",
+            "You can return the product within 7 days of delivery even if it works, as long as it is unused and in its original packaging. The return shipping is on you, and we refund the price once the piece reaches us and we check it.",
+            "تقدر ترجع المنتج خلال 7 أيام من الاستلام حتى لو كان سليم، بشرط ما يكون مستخدم ويكون بتغليفه الأصلي. تكلفة شحن الإرجاع عليك، ونرجّع لك قيمة المنتج بعد ما توصلنا القطعة ونتأكد منها.",
           ],
         ],
       },
@@ -114,8 +114,8 @@ const PAGES = {
         heading: ["How", "كيف"],
         paragraphs: [
           [
-            "Message us on WhatsApp with your order number and a short photo or video of the issue. We replace the faulty piece.",
-            "راسلنا واتساب برقم الطلب وصورة أو فيديو قصير للمشكلة. نستبدل القطعة المعيبة.",
+            "Ask from your order page, or message us on WhatsApp with your order number. For a defect, add a short photo or video: we replace the faulty piece at our cost.",
+            "اطلب من صفحة طلبك، أو راسلنا واتساب برقم الطلب. وإذا كان فيه عيب، أرسل صورة أو فيديو قصير: نستبدل القطعة المعيبة على حسابنا.",
           ],
         ],
       },
@@ -190,8 +190,8 @@ const PAGES = {
         heading: ["Returns", "الاسترجاع"],
         paragraphs: [
           [
-            "Manufacturing defects only, within 3 days of delivery. Details are on the returns page.",
-            "عيوب التصنيع فقط، خلال 3 أيام من الاستلام. التفاصيل في صفحة الاسترجاع.",
+            "Within 7 days of delivery: a defect is replaced, and an unused piece can be returned. Details are on the returns page.",
+            "خلال 7 أيام من الاستلام: نستبدل القطعة المعيبة، وتقدر ترجع القطعة غير المستخدمة. التفاصيل في صفحة الاسترجاع.",
           ],
         ],
       },
@@ -213,8 +213,34 @@ const PAGES = {
       {
         paragraphs: [
           [
-            "We use your name, phone, and address only to fulfill your order. We do not sell your data.",
-            "نستخدم اسمك وجوالك وعنوانك فقط لتوصيل طلبك. ما نبيع بياناتك.",
+            "We use your name, phone, email and address to process and deliver your order and to contact you about it. We do not sell your data.",
+            "نستخدم اسمك وجوالك وبريدك وعنوانك عشان ننفّذ طلبك ونوصله ونتواصل معك بخصوصه. ما نبيع بياناتك.",
+          ],
+        ],
+      },
+      {
+        heading: ["Who we share it with", "مع مين نشاركها"],
+        paragraphs: [
+          [
+            "Payment: Tuwaiq Pay processes online payments. We never see or store your card number.",
+            "الدفع: طويق باي تعالج الدفع الإلكتروني. ما نشوف رقم بطاقتك ولا نخزنه.",
+          ],
+          [
+            "Shipping: Mapit and the shipping company (such as Aramex) get your name, phone and address to deliver the order.",
+            "الشحن: مابت وشركة الشحن (مثل أرامكس) تستلم اسمك وجوالك وعنوانك عشان توصل الطلب.",
+          ],
+          [
+            "Ads: Snapchat and TikTok measure visits and purchases from their ads with their pixel and cookies. Contact details sent to them are hashed first.",
+            "الإعلانات: سناب شات وتيك توك يقيسون الزيارات والمشتريات من إعلاناتهم عن طريق البكسل والكوكيز. وأي بيانات تواصل تُرسل لهم تكون مشفّرة قبل الإرسال.",
+          ],
+        ],
+      },
+      {
+        heading: ["Your rights", "حقوقك"],
+        paragraphs: [
+          [
+            "You can ask us on WhatsApp to see, correct or delete your data. We keep order records as long as the law requires.",
+            "تقدر تطلب منا على الواتساب تشوف بياناتك أو تصححها أو تحذفها. ونحتفظ بسجلات الطلبات للمدة اللي يطلبها النظام.",
           ],
         ],
       },

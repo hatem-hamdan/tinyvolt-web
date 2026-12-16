@@ -173,6 +173,14 @@ export function ProductPage() {
               ? `${tx("Add to bag", "أضف للسلة")} · ${formatMoney(price * quantity, currency)}`
               : t("Sold out")}
           </button>
+          {!isMini ? (
+            <div className="trust-row">
+              <span>💵 {tx("Cash on delivery", "الدفع عند الاستلام")}</span>
+              <span>🚚 {tx("Shipped with Aramex", "شحن مع أرامكس")}</span>
+              <span>↩️ {tx("7-day returns", "إرجاع خلال 7 أيام")}</span>
+              <span>✅ {tx("Verified store", "متجر موثق")}</span>
+            </div>
+          ) : null}
         </div>
       </div>
     </>

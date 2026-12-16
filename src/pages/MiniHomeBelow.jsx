@@ -114,8 +114,8 @@ export function MiniHomeBelow() {
         <summary>{tx("What if it does not work?", "ماذا أفعل إذا لم يعمل المنتج؟")}</summary>
         <p>
           {tx(
-            "3 days from delivery. We replace a faulty piece. Returns are not accepted if it works.",
-            "خلال 3 أيام من الاستلام. نستبدل القطعة المعيبة. لا يُقبل الاسترجاع إذا كان المنتج يعمل."
+            "Within 7 days of delivery. We replace a faulty piece; an unused piece can be returned.",
+            "خلال 7 أيام من الاستلام. نستبدل القطعة المعيبة، وتقدر ترجع القطعة غير المستخدمة."
           )}{" "}
           <a href="/returns-policy">{tx("Returns & exchange", "الاسترجاع والاستبدال")}</a>
         </p>
