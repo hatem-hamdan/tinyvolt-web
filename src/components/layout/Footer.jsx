@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { SHOW_REVIEWS } from "../../data/reviews";
 import { t, tx } from "../../i18n";
 
 const PHONE = "+966 56 678 6181";
@@ -56,7 +57,7 @@ export function Footer() {
         <div className="footer-col">
           <b>{tx("Quick links", "روابط سريعة")}</b>
           <Link to="/product">{t("View product")}</Link>
-          <Link to="/#reviews">{t("Reviews")}</Link>
+          {SHOW_REVIEWS ? <Link to="/#reviews">{t("Reviews")}</Link> : null}
           <Link to="/#faq">{t("FAQ")}</Link>
         </div>
         <div className="footer-col">

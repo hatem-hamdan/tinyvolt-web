@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useStore } from "../../context/StoreContext";
 import { formatMoney } from "../../data/catalog";
 import { AccountMenu } from "./AccountMenu";
+import { SHOW_REVIEWS } from "../../data/reviews";
 import { isArabic, t, tx } from "../../i18n";
 
 export function Header() {
@@ -88,9 +89,11 @@ export function Header() {
           <a href="/#specs" onClick={(event) => { event.preventDefault(); goHomeSection("specs"); }}>
             {t("Specs")}
           </a>
-          <a href="/#reviews" onClick={(event) => { event.preventDefault(); goHomeSection("reviews"); }}>
-            {t("Reviews")}
-          </a>
+          {SHOW_REVIEWS ? (
+            <a href="/#reviews" onClick={(event) => { event.preventDefault(); goHomeSection("reviews"); }}>
+              {t("Reviews")}
+            </a>
+          ) : null}
           <a href="/#faq" onClick={(event) => { event.preventDefault(); goHomeSection("faq"); }}>
             {t("FAQ")}
           </a>

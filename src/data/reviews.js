@@ -23,6 +23,10 @@ const TAIL_START = [
   " One top-up was all I needed that day.",
 ];
 
+// Off: the sample reviews, the star rating and the "bought" number stay hidden until the
+// store has real ones. Turn on only with real customer reviews.
+export const SHOW_REVIEWS = false;
+
 export const REVIEW_TOTAL = 214;
 export const MINI_REVIEW_TOTAL = 86;
 export const REVIEW_START = 6;

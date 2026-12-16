@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ReviewList } from "../components/store/ReviewList";
+import { SHOW_REVIEWS } from "../data/reviews";
 import { SocialProof } from "../components/store/SocialProof";
 import { useStore } from "../context/StoreContext";
 import { MINI_BOTH, MINI_KEYS, MINI_USE, formatMoney, stockSummary, unitPrice } from "../data/catalog";
@@ -96,7 +97,7 @@ export function MiniHomeBelow() {
         ))}
       </div>
 
-      <ReviewList product="mini" />
+      {SHOW_REVIEWS ? <ReviewList product="mini" /> : null}
 
       <h2 className="section-title" id="faq">
         {t("FAQ")}
