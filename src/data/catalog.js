@@ -100,6 +100,10 @@ export const ARABIC_SAR_MINI = 99;
 export const ARABIC_PRODUCT_SAR = ARABIC_SAR_2000;
 export const ARABIC_SHIPPING_SAR = 0;
 export const ARABIC_COD_SHIPPING_SAR = 17;
+// The factory's own numbers from its product page (Dec 2026). Shown as the factory's, not ours.
+export const FACTORY_RATING = 5.0;
+export const FACTORY_REVIEWS = 65;
+export const FACTORY_SOLD = 35225;
 // Tuwaiq's fee, passed to the customer on online payment. Same value in OrderService.TuwaiqFeeSar.
 export const ARABIC_TUWAIQ_FEE_SAR = 1.45;
 export const ARABIC_BUNDLE_OFF = 19;
