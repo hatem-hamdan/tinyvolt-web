@@ -1,30 +1,27 @@
+import { Link } from "react-router-dom";
 import { useStore } from "../../context/StoreContext";
-import { FACTORY_RATING, FACTORY_REVIEWS, FACTORY_SOLD } from "../../data/catalog";
+import { MINI_REVIEW_TOTAL, REVIEW_TOTAL, SHOW_REVIEWS } from "../../data/reviews";
 import { tx } from "../../i18n";
 import { Stars } from "./Stars";
 
-// The factory's real rating and sales, labelled as the factory's. The store's own sample
-// reviews and "bought" number stay off until real customers review (SHOW_REVIEWS).
 export function SocialProof({ centered = false }) {
-  const { storefront } = useStore();
+  const { storefront, soldCount, rating, reviewCount } = useStore();
 
-  if (storefront === "mini") {
+  if (!SHOW_REVIEWS) {
     return null;
   }
 
+  const count = reviewCount || (storefront === "mini" ? MINI_REVIEW_TOTAL : REVIEW_TOTAL);
+  const sold = Number(soldCount || 1842).toLocaleString("en-US");
+  const score = Number(rating || 4.5);
+
   return (
     <div className="proof" style={centered ? { justifyContent: "center" } : undefined}>
-      <span>
-        <Stars value={FACTORY_RATING} />
-        {FACTORY_RATING.toFixed(1)}{" "}
-        <span className="small">{tx(`${FACTORY_REVIEWS} factory reviews`, `${FACTORY_REVIEWS} تقييم للمصنّع`)}</span>
-      </span>
-      <span className="hot">
-        {tx(
-          `📦 ${FACTORY_SOLD.toLocaleString("en-US")}+ sold by the factory`,
-          `📦 +${FACTORY_SOLD.toLocaleString("en-US")} قطعة مباعة من المصنّع`
-        )}
-      </span>
+      <Link to="/#reviews">
+        <Stars value={score} />
+        {score.toFixed(1)} <span className="small">{tx(`${count} reviews`, `${count} تقييم`)}</span>
+      </Link>
+      <span className="hot">{tx(`🔥 ${sold} bought`, `🔥 اشتراه ${sold}`)}</span>
     </div>
   );
 }
