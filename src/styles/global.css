@@ -2555,3 +2555,43 @@ a.order-card:hover .order-card-action {
   font-size: 13px;
   font-weight: 600;
 }
+
+/* Second piece offer (Arabic store): old price struck, new price, percent badge. */
+.second-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.second-offer s {
+  opacity: 0.55;
+  font-weight: 500;
+}
+
+.second-offer b {
+  color: var(--accent-dark);
+  font-size: 16px;
+}
+
+.second-offer em {
+  font-style: normal;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--hot);
+  color: #fff;
+  font-size: 12px;
+  direction: ltr;
+}
+
+.second-offer button {
+  margin-inline-start: auto;
+}

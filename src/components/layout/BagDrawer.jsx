@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useStore } from "../../context/StoreContext";
 import { StockReason } from "../store/QuantityPicker";
+import { SecondPieceOffer } from "../store/SecondPieceOffer";
 import { connectorLabel, findVariant, formatMoney, productImage, stockOf, stockReason, unitPrice } from "../../data/catalog";
 import { arrivalLine } from "../../data/delivery";
 import { isArabic, t, tx } from "../../i18n";
@@ -89,6 +90,15 @@ export function BagDrawer() {
             );
           })
         )}
+        {isArabic && itemCount === 1 && cart[0] && String(cart[0].capacity || "").includes("mAh") &&
+        stockOf(variants, cart[0].color, cart[0].capacity) > 1 ? (
+          <SecondPieceOffer
+            unit={unitPrice(findVariant(variants, cart[0].color, cart[0].capacity), currency)}
+            currency={currency}
+            label="أضف الثانية بـ"
+            onAdd={() => changeLine(cart[0].key, 1)}
+          />
+        ) : null}
         {cart.length > 0 && isArabic ? (
           <p className="arrival-line">
             {arrivalLine()}

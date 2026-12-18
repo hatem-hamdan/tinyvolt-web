@@ -4,6 +4,7 @@ import { OptionGroup } from "../components/store/OptionGroup";
 import { ProductGallery } from "../components/store/ProductGallery";
 import { QuantityPicker } from "../components/store/QuantityPicker";
 import { SocialProof } from "../components/store/SocialProof";
+import { SecondPieceOffer } from "../components/store/SecondPieceOffer";
 import { useStore } from "../context/StoreContext";
 import { findVariant, formatMoney, inStock, limitedCopy, miniGallery, stockOf, unitPrice } from "../data/catalog";
 import { contentId, trackTikTok } from "../tiktok";
@@ -173,6 +174,9 @@ export function ProductPage() {
               ? `${tx("Add to bag", "أضف للسلة")} · ${formatMoney(price * quantity, currency)}`
               : t("Sold out")}
           </button>
+          {isArabic && !isMini && available && quantity === 1 ? (
+            <SecondPieceOffer unit={price} currency={currency} label="القطعة الثانية بـ" />
+          ) : null}
           {!isMini ? (
             <div className="trust-row">
               <span>💵 {tx("Cash on delivery", "الدفع عند الاستلام")}</span>
