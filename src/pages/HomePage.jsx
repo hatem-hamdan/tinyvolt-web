@@ -112,7 +112,7 @@ export function HomePage() {
             {t("Lightning + USB-C built in")} · {stockSummary(variants)}
           </div>
           <div className="small" style={{ marginTop: 8, fontWeight: 700 }}>
-            {tx("2000mAh 70 SAR · 4000mAh 79 SAR. Two pieces, 19 SAR off.", "2000mAh بـ 70 ريال · 4000mAh بـ 79 ريال · قطعتين خصم 19 ريال")}
+            {tx("2000mAh 70 SAR · 4000mAh 79 SAR. Two pieces, 29 SAR off.", "2000mAh بـ 70 ريال · 4000mAh بـ 79 ريال · والثانية بـ 50 ريال بس")}
           </div>
         </div>
       </section>

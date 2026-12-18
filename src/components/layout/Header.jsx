@@ -64,7 +64,7 @@ export function Header() {
       <div className="announcement">
         {tx(
           `Shipping ${ship} to the US and UK · Free when you buy 2`,
-          "🚚 توصيل مجاني مع الدفع الإلكتروني · خصم 19 ريال على قطعتين"
+          "🚚 توصيل مجاني مع الدفع الإلكتروني · القطعة الثانية بـ 50 ريال بس"
         )}
       </div>
       <header className={menuOpen ? "header menu" : "header"}>

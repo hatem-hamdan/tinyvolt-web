@@ -134,7 +134,7 @@ export function ProductPage() {
                   <li>{t("LED light for dark moments")}</li>
                   <li>{t("We deliver to every region in Saudi Arabia")}</li>
                   <li>{tx("Online pay: free delivery. Cash on delivery: 17 SAR.", "دفع إلكتروني: توصيل مجاني. عند الاستلام: 17 ر.س.")}</li>
-                  <li>{tx("2000mAh 70 SAR · 4000mAh 79 SAR. Two pieces, 19 SAR off.", "2000mAh بـ 70 ريال · 4000mAh بـ 79 ريال · قطعتين خصم 19 ريال")}</li>
+                  <li>{tx("2000mAh 70 SAR · 4000mAh 79 SAR. Two pieces, 29 SAR off.", "2000mAh بـ 70 ريال · 4000mAh بـ 79 ريال · والثانية بـ 50 ريال بس")}</li>
                 </>
               ) : (
                 <>

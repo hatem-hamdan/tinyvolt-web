@@ -106,7 +106,7 @@ export const FACTORY_REVIEWS = 65;
 export const FACTORY_SOLD = 35225;
 // Tuwaiq's fee, passed to the customer on online payment. Same value in OrderService.TuwaiqFeeSar.
 export const ARABIC_TUWAIQ_FEE_SAR = 1.45;
-export const ARABIC_BUNDLE_OFF = 19;
+export const ARABIC_BUNDLE_OFF = 29;
 
 export function formatMoney(amount, currency) {
   if (isArabic || currency === "SAR") {
