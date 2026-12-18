@@ -7,7 +7,7 @@ import { ARABIC_COD_SHIPPING_SAR, ARABIC_TUWAIQ_FEE_SAR, formatMoney } from "../
 import { contentId, readSnapClick, readSnapCookie, readTtclid, readTtp, trackTikTok } from "../../tiktok";
 import { isArabic, t, tx } from "../../i18n";
 import { WaitScreen } from "../Spinner";
-import { PayBadges, onAppleDevice } from "../store/PayBadges";
+import { PayBadges } from "../store/PayBadges";
 
 function checkoutError(error, fallback) {
   return t(errorMessage(error, fallback));
@@ -153,7 +153,7 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
           onClick={() => onPayMethod("card")}
           disabled={Boolean(busy)}
         >
-          <span className="pay-method-title">{tx("Pay online", onAppleDevice() ? "دفع إلكتروني: مدى، Apple Pay أو البطاقة" : "دفع إلكتروني بمدى أو البطاقة")}</span>
+          <span className="pay-method-title">{tx("Pay online", "دفع إلكتروني: مدى، Apple Pay أو البطاقة")}</span>
           <span className="pay-method-note">{tx("Free delivery · Visa / mada / Mastercard", `توصيل مجاني · رسوم خدمة ${ARABIC_TUWAIQ_FEE_SAR} ر.س · دفع آمن عن طريق طويق باي`)}</span>
           {isArabic ? <PayBadges /> : null}
         </button>
