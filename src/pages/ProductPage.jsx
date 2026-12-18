@@ -5,6 +5,7 @@ import { ProductGallery } from "../components/store/ProductGallery";
 import { QuantityPicker } from "../components/store/QuantityPicker";
 import { SocialProof } from "../components/store/SocialProof";
 import { SecondPieceOffer } from "../components/store/SecondPieceOffer";
+import { PayBadges } from "../components/store/PayBadges";
 import { useStore } from "../context/StoreContext";
 import { findVariant, formatMoney, inStock, limitedCopy, miniGallery, stockOf, unitPrice } from "../data/catalog";
 import { contentId, trackTikTok } from "../tiktok";
@@ -185,6 +186,7 @@ export function ProductPage() {
               <span>✅ {tx("Verified store", "متجر موثق")}</span>
             </div>
           ) : null}
+          {isArabic && !isMini ? <PayBadges withCod title="طرق الدفع:" /> : null}
         </div>
       </div>
     </>

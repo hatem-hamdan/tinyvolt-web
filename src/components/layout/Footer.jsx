@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { PayBadges } from "../store/PayBadges";
 import { Link } from "react-router-dom";
 import { SHOW_REVIEWS } from "../../data/reviews";
-import { t, tx } from "../../i18n";
+import { isArabic, t, tx } from "../../i18n";
 
 const PHONE = "+966 56 678 6181";
 const WHATSAPP = "https://wa.me/966566786181";
@@ -117,6 +118,7 @@ export function Footer() {
             {tx("Click to view the official store verification.", "اضغط لعرض توثيق المتجر الرسمي.")}
           </span>
         </div>
+        {isArabic ? <PayBadges withCod /> : null}
       </div>
 
       <div className="footer-copy">© 2026 NexuvoSaudi — {tx("All rights reserved.", "جميع الحقوق محفوظة.")}</div>

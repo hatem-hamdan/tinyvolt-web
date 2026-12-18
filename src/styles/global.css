@@ -2595,3 +2595,41 @@ a.order-card:hover .order-card-action {
 .second-offer button {
   margin-inline-start: auto;
 }
+
+/* Payment method badges (Arabic store): text badges for the methods we take. */
+.pay-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pay-badges-title {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pay-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  direction: ltr;
+}
+
+.pay-badge.mada { color: #0a6e4f; direction: rtl; }
+.pay-badge.visa { color: #1a1f71; font-style: italic; }
+.pay-badge.master { color: #c2410c; }
+.pay-badge.amex { color: #0b63a8; }
+.pay-badge.cod { color: var(--fg); direction: rtl; font-weight: 700; }
+
+.pay-method .pay-badges { margin-top: 6px; }
+.footer-trust .pay-badges { justify-content: center; }
