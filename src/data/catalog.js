@@ -99,7 +99,7 @@ export const ARABIC_SAR_4000 = 79;
 export const ARABIC_SAR_MINI = 99;
 export const ARABIC_PRODUCT_SAR = ARABIC_SAR_2000;
 export const ARABIC_SHIPPING_SAR = 0;
-export const ARABIC_COD_SHIPPING_SAR = 17;
+export const ARABIC_COD_SHIPPING_SAR = 10;
 // The factory's own numbers from its product page (Dec 2026). Shown as the factory's, not ours.
 export const FACTORY_RATING = 5.0;
 export const FACTORY_REVIEWS = 65;

@@ -106,7 +106,7 @@ export function MiniHomePage() {
             {t("1500mAh · Lightning or Type-C")} · {stockSummary(variants)}
           </div>
           <div className="small" style={{ marginTop: 8, fontWeight: 700 }}>
-            {tx("Online pay: free delivery. Cash on delivery: 17 SAR.", "دفع إلكتروني: توصيل مجاني. عند الاستلام: 17 ر.س.")}
+            {tx("Online pay: free delivery. Cash on delivery: 10 SAR.", "دفع إلكتروني: توصيل مجاني. عند الاستلام: 10 ر.س.")}
           </div>
         </div>
       </section>

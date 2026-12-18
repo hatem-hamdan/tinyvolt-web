@@ -140,7 +140,7 @@ const AR = {
   "2000 mAh is the lightest option for everyday carry. 4000 mAh holds more charge for longer days.":
     "2000 mAh الأخف للاستخدام اليومي. 4000 mAh يشيل شحن أكثر للأيام الطويلة.",
   "Do you ship to the US and the UK?": "هل التوصيل مجاني؟",
-  "Yes. One item ships for $7 or £5.50. Two or more ship free.": "التوصيل مجاني مع الدفع الإلكتروني (عليه رسوم خدمة 1.45 ر.س). ومع الدفع عند الاستلام، التوصيل 17 ر.س.",
+  "Yes. One item ships for $7 or £5.50. Two or more ship free.": "التوصيل مجاني مع الدفع الإلكتروني (عليه رسوم خدمة 1.45 ر.س). ومع الدفع عند الاستلام، التوصيل 10 ر.س.",
 
   // Reviews and social proof
   "What customers say": "وش يقولون العملاء",

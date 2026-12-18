@@ -42,8 +42,8 @@ const PAGES = {
             "نوصّل لكل مناطق السعودية. التوصيل عادة من يوم إلى 5 أيام.",
           ],
           [
-            "Online payment: free delivery everywhere in Saudi Arabia. Cash on delivery: 17 SAR delivery.",
-            "الدفع الإلكتروني: توصيل مجاني لكل السعودية. الدفع عند الاستلام: توصيل 17 ر.س.",
+            "Online payment: free delivery everywhere in Saudi Arabia. Cash on delivery: 10 SAR delivery.",
+            "الدفع الإلكتروني: توصيل مجاني لكل السعودية. الدفع عند الاستلام: توصيل 10 ر.س.",
           ],
         ],
       },
@@ -133,8 +133,8 @@ const PAGES = {
             "بإنشاء الطلب توافق على هالشروط وسياسة الاسترجاع عندنا.",
           ],
           [
-            "Pay online with Tuwaiq Pay (Visa, mada, Mastercard) with a 1.45 SAR service fee and free delivery, or pay the courier on delivery with 17 SAR delivery.",
-            "طرق الدفع: دفع إلكتروني عن طريق طويق باي (فيزا، مدى، ماستركارد) برسوم خدمة 1.45 ر.س وتوصيل مجاني، أو دفع عند الاستلام للمندوب وتوصيل 17 ر.س.",
+            "Pay online with Tuwaiq Pay (Visa, mada, Mastercard) with a 1.45 SAR service fee and free delivery, or pay the courier on delivery with 10 SAR delivery.",
+            "طرق الدفع: دفع إلكتروني عن طريق طويق باي (فيزا، مدى، ماستركارد) برسوم خدمة 1.45 ر.س وتوصيل مجاني، أو دفع عند الاستلام للمندوب وتوصيل 10 ر.س.",
           ],
         ],
       },
@@ -142,8 +142,8 @@ const PAGES = {
         heading: ["Shipping", "الشحن"],
         paragraphs: [
           [
-            "We ship to every region in Saudi Arabia in about 1 to 5 days. Online payment: free delivery. Cash on delivery: 17 SAR.",
-            "نوصّل لكل مناطق السعودية خلال 1 إلى 5 أيام تقريباً. الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: 17 ر.س.",
+            "We ship to every region in Saudi Arabia in about 1 to 5 days. Online payment: free delivery. Cash on delivery: 10 SAR.",
+            "نوصّل لكل مناطق السعودية خلال 1 إلى 5 أيام تقريباً. الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: 10 ر.س.",
           ],
         ],
       },
