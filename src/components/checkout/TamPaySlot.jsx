@@ -38,11 +38,40 @@ function trackPurchase(order, phone) {
   });
 }
 
+// Set when we send the customer to Tuwaiq's page, cleared when an order is placed.
+// If they come back to the checkout without paying, we offer cash on delivery.
+const CARD_STARTED_KEY = "nx-card-started";
+
+function markCardStarted(orderNumber) {
+  try {
+    sessionStorage.setItem(CARD_STARTED_KEY, orderNumber || "1");
+  } catch {
+    // Storage blocked: the offer just won't show after a full reload.
+  }
+}
+
+function clearCardStarted() {
+  try {
+    sessionStorage.removeItem(CARD_STARTED_KEY);
+  } catch {
+    // Nothing to clear.
+  }
+}
+
+function cardWasStarted() {
+  try {
+    return Boolean(sessionStorage.getItem(CARD_STARTED_KEY));
+  } catch {
+    return false;
+  }
+}
+
 export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { clearCart } = useStore();
   const [busy, setBusy] = useState("");
+  const [cardLeft, setCardLeft] = useState(() => isArabic && params.get("tuwaiq") !== "done" && cardWasStarted());
 
   // Coming back from Tuwaiq's page with the back button: the browser may restore this page
   // as it was left, still showing "Opening payment…". Clear that so the form can be used again.
@@ -50,6 +79,9 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
     function onPageShow(event) {
       if (event.persisted) {
         setBusy("");
+        if (isArabic && cardWasStarted()) {
+          setCardLeft(true);
+        }
       }
     }
 
@@ -84,6 +116,7 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
           rememberLastOrder(response.data.orderNumber, phone || response.data.phone);
           trackPurchase(response.data, phone || response.data.phone);
           await new Promise((resolve) => window.setTimeout(resolve, 400));
+          clearCardStarted();
           clearCart();
           navigate(`/orders/${response.data.orderNumber}`, { state: { order: response.data, justPlaced: true } });
           return;
@@ -96,6 +129,9 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
       confirming.current = false;
       setBusy("");
       setError(lastError);
+      if (isArabic) {
+        setCardLeft(true);
+      }
     }
 
     finish();
@@ -120,6 +156,7 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
         trackPurchase(response.data, body.phone);
       }
       await new Promise((resolve) => window.setTimeout(resolve, 400));
+      clearCardStarted();
       clearCart();
       navigate(`/orders/${response.data.orderNumber}`, { state: { order: response.data, justPlaced: true } });
     } catch (err) {
@@ -147,6 +184,7 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
       }
 
       rememberLastOrder(response.data.orderNumber, body.phone);
+      markCardStarted(response.data.orderNumber);
       window.location.assign(link);
       // If the page is still here a while later (back button, or the payment page didn't open),
       // let the customer use the form again.
@@ -161,6 +199,23 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
     <div className="pay-stack">
       {busy ? <WaitScreen label={busy === "card" ? t("Opening payment…") : t("Placing your order…")} /> : null}
       {error ? <p className="form-error">{error}</p> : null}
+
+      {cardLeft ? (
+        <div className="card-left-offer" role="status">
+          <b>ما اكتمل الدفع الإلكتروني؟</b>
+          <span>كمّل طلبك بالدفع عند الاستلام، وتدفع للمندوب لما يوصلك. بياناتك محفوظة.</span>
+          <button type="button" className="primary" onClick={() => {
+              setError("");
+              setCardLeft(false);
+              onPayMethod("cod");
+              window.setTimeout(() => {
+                document.querySelector(".pay-stack > button.primary.full")?.scrollIntoView({ behavior: "smooth", block: "center" });
+              }, 50);
+            }}>
+            كمّل بالدفع عند الاستلام
+          </button>
+        </div>
+      ) : null}
 
       <div className="pay-methods" role="radiogroup" aria-label={tx("Payment method", "طريقة الدفع")}>
         <button

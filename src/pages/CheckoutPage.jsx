@@ -43,7 +43,8 @@ export function CheckoutPage() {
   const { cart, currency, setCurrency, session, variants, shipping, amountDue, itemsTotal, bundleOff, itemCount, refreshCatalog, addToBag } = useStore();
   const stockRef = useRef({ cart, variants });
   stockRef.current = { cart, variants };
-  const [payMethod, setPayMethod] = useState("card");
+  // Arabic store: cash on delivery is picked first; that is how most customers finish.
+  const [payMethod, setPayMethod] = useState(isArabic ? "cod" : "card");
   const checkoutShipping = isArabic ? checkoutShippingCost(itemCount, currency, payMethod) : shipping;
   const payFee = isArabic && payMethod === "card" ? ARABIC_TUWAIQ_FEE_SAR : 0;
   const checkoutTotal = isArabic ? Math.max(0, itemsTotal - bundleOff + checkoutShipping) + payFee : amountDue;

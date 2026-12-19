@@ -2640,3 +2640,19 @@ a.order-card:hover .order-card-action {
   transform: scale(0.8);
   transform-origin: bottom left;
 }
+
+/* Back from Tuwaiq without paying: offer cash on delivery. */
+.card-left-offer {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  background: #fffbeb;
+  font-size: 14px;
+}
+
+.card-left-offer button {
+  justify-self: start;
+  margin-top: 4px;
+}
