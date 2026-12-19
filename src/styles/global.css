@@ -2634,3 +2634,9 @@ a.order-card:hover .order-card-action {
 .pay-method .pay-badges { margin-top: 6px; }
 .footer-trust .pay-badges { justify-content: center; }
 .pay-badge.apple { color: #fff; background: #000; border-color: #000; }
+
+/* Official corner seal (its script sizes the frame): shown 80% size while open. */
+.sbc-verify-seal iframe.sbc-seal-open {
+  transform: scale(0.8);
+  transform-origin: bottom left;
+}

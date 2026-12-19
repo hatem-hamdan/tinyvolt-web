@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PayBadges } from "../store/PayBadges";
 import { Link } from "react-router-dom";
 import { SHOW_REVIEWS } from "../../data/reviews";
@@ -34,13 +34,89 @@ function useSealSize(frameRef) {
     return () => window.removeEventListener("message", onMessage);
   }, [frameRef]);
 
-  return size;
+  return [size, setSize];
+}
+
+// Shown 80% size while open, so the card doesn't cover the whole phone screen.
+const SEAL_OPEN_SCALE = 0.8;
+
+function sealFrames() {
+  return Array.from(document.querySelectorAll('iframe[src*="saudibusiness.gov.sa"]'));
+}
+
+// The open seal card lives in the Center's own frame, so a tap outside it never reaches it.
+// A tap anywhere on our page while a card is open closes it: the frame is reloaded, which
+// brings it back closed, and it's put back to its closed size. The seal itself is unchanged.
+function useSealOutsideClose(resetFooterSize) {
+  useEffect(() => {
+    const open = new Map();
+    const closedSize = new Map();
+
+    function onMessage(event) {
+      if (!String(event.origin).endsWith("saudibusiness.gov.sa") || !event.data?.sbcSeal) {
+        return;
+      }
+
+      const frame = sealFrames().find((item) => item.contentWindow === event.source);
+      if (!frame) {
+        return;
+      }
+
+      const width = Number(event.data.width) || 0;
+      const height = Number(event.data.height) || 0;
+
+      if (!closedSize.has(frame)) {
+        closedSize.set(frame, { width: frame.offsetWidth || width, height: frame.offsetHeight || height });
+      }
+
+      const small = closedSize.get(frame);
+      const isOpen = width > small.width + 8 || height > small.height + 8;
+      open.set(frame, isOpen);
+
+      if (frame.closest(".sbc-verify-seal")) {
+        frame.classList.toggle("sbc-seal-open", isOpen);
+      }
+    }
+
+    function closeAll(event) {
+      const openFrames = sealFrames().filter((frame) => open.get(frame));
+      if (!openFrames.length) {
+        return;
+      }
+
+      // This tap only closes the card; it doesn't also press what is under it.
+      event.preventDefault();
+      event.stopPropagation();
+
+      openFrames.forEach((frame) => {
+        const small = closedSize.get(frame);
+        const src = frame.src;
+        frame.classList.remove("sbc-seal-open");
+        frame.src = src;
+        if (small && frame.closest(".sbc-verify-seal")) {
+          frame.style.width = `${small.width}px`;
+          frame.style.height = `${small.height}px`;
+        }
+        open.set(frame, false);
+      });
+
+      resetFooterSize();
+    }
+
+    window.addEventListener("message", onMessage);
+    document.addEventListener("pointerdown", closeAll, true);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      document.removeEventListener("pointerdown", closeAll, true);
+    };
+  }, [resetFooterSize]);
 }
 
 export function Footer() {
   const sealFrame = useRef(null);
-  const sealSize = useSealSize(sealFrame);
+  const [sealSize, setSealSize] = useSealSize(sealFrame);
   const sealOpen = sealSize.width > SEAL_SMALL.width || sealSize.height > SEAL_SMALL.height;
+  useSealOutsideClose(useCallback(() => setSealSize(SEAL_SMALL), [setSealSize]));
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
@@ -107,7 +183,8 @@ export function Footer() {
                       position: "fixed",
                       left: "50%",
                       bottom: 12,
-                      transform: "translateX(-50%)",
+                      transform: `translateX(-50%) scale(${SEAL_OPEN_SCALE})`,
+                      transformOrigin: "bottom center",
                       zIndex: 2147483001,
                     }
                   : { border: 0, width: SEAL_SMALL.width, height: SEAL_SMALL.height, maxWidth: "100%" }
