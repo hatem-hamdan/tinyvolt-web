@@ -2,7 +2,6 @@ import { isArabic, tx } from "../../i18n";
 
 const ITEMS = [
   ["Online pay · free delivery", "دفع إلكتروني · توصيل مجاني"],
-  ["Cash on delivery · 10 SAR", "عند الاستلام · توصيل 10 ر.س"],
   ["Delivery in 1–5 days", "توصيل 1–5 أيام"],
 ];
 

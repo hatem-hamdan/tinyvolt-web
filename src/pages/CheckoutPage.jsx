@@ -48,7 +48,7 @@ export function CheckoutPage() {
   const stockRef = useRef({ cart, variants });
   stockRef.current = { cart, variants };
   // Arabic store: cash on delivery is picked first; that is how most customers finish.
-  const [payMethod, setPayMethod] = useState(isArabic ? "cod" : "card");
+  const [payMethod, setPayMethod] = useState("card");
   const checkoutShipping = isArabic ? checkoutShippingCost(itemCount, currency, payMethod) : shipping;
   const payFee = isArabic && payMethod === "card" ? ARABIC_TUWAIQ_FEE_SAR : 0;
   const checkoutTotal = isArabic ? Math.max(0, itemsTotal - bundleOff + checkoutShipping) + payFee : amountDue;
@@ -302,7 +302,7 @@ export function CheckoutPage() {
         <p className="muted checkout-pay-hint">
           {tx(
             "Online payment: free delivery. Cash on delivery: 10 SAR delivery.",
-            "الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: توصيل 10 ر.س."
+            "توصيل مجاني لجميع مناطق السعودية."
           )}
         </p>
       ) : null}

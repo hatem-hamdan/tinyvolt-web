@@ -119,7 +119,7 @@ export function ProductPage() {
                   <li>{t("Built-in cable: Lightning or Type-C")}</li>
                   <li>{t("Clips to your keys so it is there when you need it")}</li>
                   <li>{t("We deliver to every region in Saudi Arabia")}</li>
-                  <li>{tx("Online pay: free delivery. Cash on delivery: 10 SAR.", "دفع إلكتروني: توصيل مجاني. عند الاستلام: 10 ر.س.")}</li>
+                  <li>{tx("Free delivery across Saudi Arabia.", "توصيل مجاني لكل السعودية.")}</li>
                   <li>{tx("Covered against manufacturing defects.", "ضمان ضد عيوب التصنيع.")}</li>
                 </>
               ) : isMini ? (
@@ -135,7 +135,7 @@ export function ProductPage() {
                   <li>{t("2000 or 4000 mAh, clips to your keys")}</li>
                   <li>{t("LED light for dark moments")}</li>
                   <li>{t("We deliver to every region in Saudi Arabia")}</li>
-                  <li>{tx("Online pay: free delivery. Cash on delivery: 10 SAR.", "دفع إلكتروني: توصيل مجاني. عند الاستلام: 10 ر.س.")}</li>
+                  <li>{tx("Free delivery across Saudi Arabia.", "توصيل مجاني لكل السعودية.")}</li>
                   <li>{tx("2000mAh 70 SAR · 4000mAh 79 SAR. Two pieces, 29 SAR off.", "2000mAh بـ 70 ريال · 4000mAh بـ 79 ريال · والثانية بـ 50 ريال بس")}</li>
                 </>
               ) : (
@@ -180,7 +180,7 @@ export function ProductPage() {
           ) : null}
           {!isMini ? (
             <div className="trust-row">
-              <span>💵 {tx("Cash on delivery", "الدفع عند الاستلام")}</span>
+              <span>🆓 {tx("Free delivery", "توصيل مجاني")}</span>
               <span>🚚 {tx("Shipped with Aramex", "شحن مع أرامكس")}</span>
               <span>↩️ {tx("7-day returns", "إرجاع خلال 7 أيام")}</span>
               <span>✅ {tx("Verified store", "متجر موثق")}</span>

@@ -21,7 +21,7 @@ const PAGES = {
           ],
           [
             "We ship to every region in Saudi Arabia. Pay online with Tuwaiq Pay, or pay the courier when it arrives.",
-            "نوصّل لكل مناطق السعودية. تدفع إلكترونياً عن طريق طويق باي، أو عند الاستلام للمندوب.",
+            "نوصّل لكل مناطق السعودية مجاناً، والدفع إلكتروني عن طريق طويق باي.",
           ],
           [
             "Questions or an order issue? Message us on WhatsApp.",
@@ -43,7 +43,7 @@ const PAGES = {
           ],
           [
             "Online payment: free delivery everywhere in Saudi Arabia. Cash on delivery: 10 SAR delivery.",
-            "الدفع الإلكتروني: توصيل مجاني لكل السعودية. الدفع عند الاستلام: توصيل 10 ر.س.",
+            "التوصيل مجاني لكل السعودية.",
           ],
         ],
       },
@@ -62,7 +62,7 @@ const PAGES = {
           ],
           [
             "If you paid online, we send the amount back to you. Cash on delivery orders have nothing to refund.",
-            "لو دفعت إلكترونياً، نرجّع لك المبلغ. ولو اخترت الدفع عند الاستلام، ما فيه مبلغ يرجع لأنك ما دفعت.",
+            "لو ألغيت طلبك، نرجّع لك المبلغ.",
           ],
           [
             "Once the order has shipped it cannot be cancelled.",
@@ -76,10 +76,6 @@ const PAGES = {
           [
             "Online payment: the amount goes back to the same card you paid with. When it shows in your account depends on your bank.",
             "الدفع الإلكتروني: يرجع المبلغ لنفس البطاقة اللي دفعت فيها. ووقت ظهوره في حسابك يعتمد على البنك.",
-          ],
-          [
-            "Cash on delivery: we refund by bank transfer. Send us your IBAN on WhatsApp.",
-            "الدفع عند الاستلام: نرجّع المبلغ بتحويل بنكي. أرسل لنا رقم الآيبان على الواتساب.",
           ],
         ],
       },
@@ -134,7 +130,7 @@ const PAGES = {
           ],
           [
             "Pay online with Tuwaiq Pay (Visa, mada, Mastercard) with a 1.45 SAR service fee and free delivery, or pay the courier on delivery with 10 SAR delivery.",
-            "طرق الدفع: دفع إلكتروني عن طريق طويق باي (فيزا، مدى، ماستركارد) برسوم خدمة 1.45 ر.س وتوصيل مجاني، أو دفع عند الاستلام للمندوب وتوصيل 10 ر.س.",
+            "طريقة الدفع: دفع إلكتروني عن طريق طويق باي (مدى، Apple Pay، فيزا، ماستركارد) برسوم خدمة 1.45 ر.س، والتوصيل مجاني.",
           ],
         ],
       },
@@ -143,7 +139,7 @@ const PAGES = {
         paragraphs: [
           [
             "We ship to every region in Saudi Arabia in about 1 to 5 days. Online payment: free delivery. Cash on delivery: 10 SAR.",
-            "نوصّل لكل مناطق السعودية خلال 1 إلى 5 أيام تقريباً. الدفع الإلكتروني: توصيل مجاني. الدفع عند الاستلام: 10 ر.س.",
+            "نوصّل لكل مناطق السعودية خلال 1 إلى 5 أيام تقريباً، والتوصيل مجاني.",
           ],
         ],
       },
@@ -156,7 +152,7 @@ const PAGES = {
           ],
           [
             "If you paid online, we send the amount back to you. Cash on delivery orders have nothing to refund.",
-            "لو دفعت إلكترونياً، نرجّع لك المبلغ. ولو اخترت الدفع عند الاستلام، ما فيه مبلغ يرجع لأنك ما دفعت.",
+            "لو ألغيت طلبك، نرجّع لك المبلغ.",
           ],
           [
             "Once the order has shipped it cannot be cancelled.",
@@ -170,10 +166,6 @@ const PAGES = {
           [
             "Online payment: the amount goes back to the same card you paid with. When it shows in your account depends on your bank.",
             "الدفع الإلكتروني: يرجع المبلغ لنفس البطاقة اللي دفعت فيها. ووقت ظهوره في حسابك يعتمد على البنك.",
-          ],
-          [
-            "Cash on delivery: we refund by bank transfer. Send us your IBAN on WhatsApp.",
-            "الدفع عند الاستلام: نرجّع المبلغ بتحويل بنكي. أرسل لنا رقم الآيبان على الواتساب.",
           ],
         ],
       },

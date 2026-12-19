@@ -100,6 +100,8 @@ export const ARABIC_SAR_MINI = 99;
 export const ARABIC_PRODUCT_SAR = ARABIC_SAR_2000;
 export const ARABIC_SHIPPING_SAR = 0;
 export const ARABIC_COD_SHIPPING_SAR = 10;
+// Cash on delivery is switched off in the Arabic store. Set true to bring it back.
+export const ARABIC_COD_ENABLED = false;
 // The factory's own numbers from its product page (Dec 2026). Shown as the factory's, not ours.
 export const FACTORY_RATING = 5.0;
 export const FACTORY_REVIEWS = 65;

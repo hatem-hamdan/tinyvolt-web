@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { errorMessage } from "../../api/client";
 import { confirmTuwaiqPay, createCodOrder, rememberLastOrder, startTuwaiqPay } from "../../api/orderApi";
 import { useStore } from "../../context/StoreContext";
-import { ARABIC_COD_SHIPPING_SAR, ARABIC_TUWAIQ_FEE_SAR, formatMoney } from "../../data/catalog";
+import { ARABIC_COD_ENABLED, ARABIC_COD_SHIPPING_SAR, ARABIC_TUWAIQ_FEE_SAR, formatMoney } from "../../data/catalog";
 import { contentId, readSnapClick, readSnapCookie, readTtclid, readTtp, trackTikTok } from "../../tiktok";
 import { isArabic, t, tx } from "../../i18n";
 import { WaitScreen } from "../Spinner";
@@ -200,7 +200,7 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
       {busy ? <WaitScreen label={busy === "card" ? t("Opening payment…") : t("Placing your order…")} /> : null}
       {error ? <p className="form-error">{error}</p> : null}
 
-      {cardLeft ? (
+      {cardLeft && ARABIC_COD_ENABLED ? (
         <div className="card-left-offer" role="status">
           <b>ما اكتمل الدفع الإلكتروني؟</b>
           <span>كمّل طلبك بالدفع عند الاستلام، وتدفع للمندوب لما يوصلك. بياناتك محفوظة.</span>
@@ -228,6 +228,7 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
           <span className="pay-method-note">{tx("Free delivery · Visa / mada / Mastercard", `توصيل مجاني · رسوم خدمة ${ARABIC_TUWAIQ_FEE_SAR} ر.س · دفع آمن عن طريق طويق باي`)}</span>
           {isArabic ? <PayBadges /> : null}
         </button>
+        {ARABIC_COD_ENABLED ? (
         <button
           type="button"
           className={payMethod === "cod" ? "pay-method is-on" : "pay-method"}
@@ -242,9 +243,10 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
             )}
           </span>
         </button>
+        ) : null}
       </div>
 
-      {payMethod === "card" ? (
+      {payMethod === "card" || !ARABIC_COD_ENABLED ? (
         <button type="button" className="primary full" onClick={placeCard} disabled={Boolean(busy)}>
           {tx("Continue to secure payment", "متابعة للدفع الآمن")}
         </button>
