@@ -2,6 +2,25 @@ import { api } from "./api/client";
 import { captureClickParams, restoreClickParamsToUrl } from "./attribution";
 
 const CLICK_KEY = "tinyvolt_ttclid";
+const OWNER_KEY = "nx-owner-device";
+
+// The owner's own devices send nothing to Snap or TikTok (browser or server), so tests
+// don't count as customers. A device is marked when the admin board opens on it.
+export function isOwnerDevice() {
+  try {
+    return localStorage.getItem(OWNER_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markOwnerDevice() {
+  try {
+    localStorage.setItem(OWNER_KEY, "1");
+  } catch {
+    // Storage blocked: the server still skips the owner's internet connections.
+  }
+}
 
 export function contentId(color, capacity) {
   return `${color}|${capacity}`;
@@ -87,6 +106,10 @@ function trackSnap(name, { currency, value, contents, email, phone, eventId } = 
 }
 
 export function identifyTikTok(email) {
+  if (isOwnerDevice()) {
+    return;
+  }
+
   if (email && typeof window.snaptr === "function") {
     window.snaptr("init", "b32a14d7-fe32-498b-b699-37607bd99005", { user_email: email });
   }
@@ -103,11 +126,18 @@ export function identifyTikTok(email) {
 
 export function trackPage() {
   rememberTikTokClick();
+  if (isOwnerDevice()) {
+    return;
+  }
   window.ttq?.page();
   window.snaptr?.("track", "PAGE_VIEW");
 }
 
 export function trackTikTok(name, { eventId, currency, value, contents, phone } = {}, options = {}) {
+  if (isOwnerDevice()) {
+    return;
+  }
+
   const id = eventId || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
   const properties = {
     contents: (contents || []).map((item) => ({
@@ -145,6 +175,8 @@ export function trackTikTok(name, { eventId, currency, value, contents, phone } 
     phone: phone || undefined,
     ttclid: readTtclid() || undefined,
     ttp: readTtp() || undefined,
+    scClickId: readSnapClick() || undefined,
+    scCookie1: readSnapCookie() || undefined,
     contents: (contents || []).map((item) => ({
       id: item.id,
       name: item.name,

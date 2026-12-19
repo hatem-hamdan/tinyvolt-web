@@ -56,7 +56,14 @@
         }
       })();
 
-      (function (e, t, n) {
+      // The owner's own devices (marked when the admin board opens) send nothing to Snap or TikTok,
+      // so test visits, bag adds and orders don't teach the ads wrong people.
+      var nxOwner = false;
+      try {
+        nxOwner = localStorage.getItem("nx-owner-device") === "1";
+      } catch (err) {}
+
+      if (!nxOwner) (function (e, t, n) {
         if (e.snaptr) return;
         var a = (e.snaptr = function () {
           a.handleRequest ? a.handleRequest.apply(a, arguments) : a.queue.push(arguments);
@@ -70,14 +77,16 @@
         u.parentNode.insertBefore(r, u);
       })(window, document, "https://sc-static.net/scevent.min.js");
 
-      snaptr("init", "b32a14d7-fe32-498b-b699-37607bd99005");
-      snaptr("track", "PAGE_VIEW");
+      if (!nxOwner) {
+        snaptr("init", "b32a14d7-fe32-498b-b699-37607bd99005");
+        snaptr("track", "PAGE_VIEW");
+      }
 
       window.addEventListener("load", function () {
         var pixel = new Image();
         pixel.src = "https://tinyvolt-api.onrender.com/api/activity/pixel?t=" + Date.now();
 
-        !function (w, d, t) {
+        if (!nxOwner) !function (w, d, t) {
           w.TiktokAnalyticsObject = t;
           var ttq = w[t] = w[t] || [];
           ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];

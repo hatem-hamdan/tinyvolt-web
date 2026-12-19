@@ -18,7 +18,7 @@ import {
   unitPrice,
 } from "../data/catalog";
 import { isArabic } from "../i18n";
-import { contentId, trackTikTok } from "../tiktok";
+import { contentId, markOwnerDevice, trackTikTok } from "../tiktok";
 
 const StoreContext = createContext(null);
 const STOREFRONT_KEY = "tinyvolt_storefront";
@@ -96,6 +96,13 @@ function sessionFromAuth(auth) {
 export function StoreProvider({ children }) {
   const [currency, setCurrency] = useState(initialCurrency);
   const [session, setSession] = useState(readStoredSession);
+
+  // Signed in as the admin on this device: it's the owner's, so it stops sending ad events.
+  useEffect(() => {
+    if (session?.role === "Admin") {
+      markOwnerDevice();
+    }
+  }, [session]);
   const [cart, setCart] = useState(readStoredCart);
   const [products, setProducts] = useState([]);
   const [catalogNote, setCatalogNote] = useState("");
