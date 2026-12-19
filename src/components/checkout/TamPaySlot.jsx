@@ -43,6 +43,19 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
   const [params] = useSearchParams();
   const { clearCart } = useStore();
   const [busy, setBusy] = useState("");
+
+  // Coming back from Tuwaiq's page with the back button: the browser may restore this page
+  // as it was left, still showing "Opening payment…". Clear that so the form can be used again.
+  useEffect(() => {
+    function onPageShow(event) {
+      if (event.persisted) {
+        setBusy("");
+      }
+    }
+
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
   const [error, setError] = useState("");
   const confirming = useRef(false);
 
@@ -135,6 +148,9 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
 
       rememberLastOrder(response.data.orderNumber, body.phone);
       window.location.assign(link);
+      // If the page is still here a while later (back button, or the payment page didn't open),
+      // let the customer use the form again.
+      window.setTimeout(() => setBusy(""), 8000);
     } catch (err) {
       setBusy("");
       setError(checkoutError(err, "Could not start card payment. Try again."));
