@@ -151,6 +151,15 @@ export const SAUDI_REGIONS = RAW_REGIONS.map((region) => ({
   ],
 }));
 
+// Every city, for one city box: the region is worked out from the city.
+export const ALL_SAUDI_CITIES = Array.from(
+  new Set(SAUDI_REGIONS.flatMap((region) => region.cities))
+).sort((left, right) => left.localeCompare(right, "ar"));
+
+export function regionForCity(city) {
+  return SAUDI_REGIONS.find((item) => item.cities.includes(city))?.name || "";
+}
+
 export function citiesForRegion(region) {
   return SAUDI_REGIONS.find((item) => item.name === region)?.cities || [];
 }

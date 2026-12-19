@@ -8,7 +8,34 @@ import { contentId, trackTikTok } from "../tiktok";
 import { isArabic, t, tx } from "../i18n";
 import { SearchSelect } from "../components/checkout/SearchSelect";
 import { US_STATES } from "../data/states";
-import { SAUDI_REGIONS, citiesForRegion, isSaudiCityInRegion, isSaudiMobile } from "../data/saudiAddress";
+import { ALL_SAUDI_CITIES, isSaudiCityInRegion, isSaudiMobile, regionForCity } from "../data/saudiAddress";
+
+// The customer's details, kept in this browser only, so a second try (say after a payment
+// that didn't go through) opens with the form already filled.
+const SAVED_KEY = "nx-checkout-details-v1";
+const SAVED_FIELDS = ["fullName", "phone", "city", "district", "addressLine"];
+
+function readSaved() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KEY) || "{}") || {};
+  } catch {
+    return {};
+  }
+}
+
+function writeSaved(values) {
+  try {
+    const kept = {};
+    SAVED_FIELDS.forEach((key) => {
+      if (values[key]) {
+        kept[key] = String(values[key]).slice(0, 200);
+      }
+    });
+    localStorage.setItem(SAVED_KEY, JSON.stringify(kept));
+  } catch {
+    // Storage blocked: the form still works, it just won't be filled next time.
+  }
+}
 import { arrivalLine } from "../data/delivery";
 import { TrustBar } from "../components/store/TrustBar";
 
@@ -21,13 +48,13 @@ export function CheckoutPage() {
   const payFee = isArabic && payMethod === "card" ? ARABIC_TUWAIQ_FEE_SAR : 0;
   const checkoutTotal = isArabic ? Math.max(0, itemsTotal - bundleOff + checkoutShipping) + payFee : amountDue;
   const [country, setCountry] = useState(isArabic ? "Saudi Arabia" : currency === "GBP" ? "United Kingdom" : "United States");
-  const [saudiRegion, setSaudiRegion] = useState("");
-  const [saudiCity, setSaudiCity] = useState("");
+  const [saved] = useState(() => (isArabic ? readSaved() : {}));
+  const [saudiCity, setSaudiCity] = useState(() => (ALL_SAUDI_CITIES.includes(saved.city) ? saved.city : ""));
+  const saudiRegion = regionForCity(saudiCity);
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
   const [pickExtra, setPickExtra] = useState(false);
   const checkoutTracked = useRef(false);
-  const saudiCities = citiesForRegion(saudiRegion);
 
   useEffect(() => {
     refreshCatalog().then((live) => {
@@ -135,12 +162,8 @@ export function CheckoutPage() {
         errors.phone = t("Enter a valid Saudi mobile number.");
       }
 
-      if (!order.region) {
-        errors.region = t("Select a region");
-      }
-
-      if (!order.city || !isSaudiCityInRegion(order.region, order.city)) {
-        errors.city = t(order.region ? "Select a city" : "Choose a region first");
+      if (!order.city || !order.region || !isSaudiCityInRegion(order.region, order.city)) {
+        errors.city = t("Select a city");
       }
 
       if (!order.district) {
@@ -394,38 +417,25 @@ export function CheckoutPage() {
             if (event.target.name) {
               clearField(event.target.name);
             }
+            if (isArabic) {
+              writeSaved(readForm());
+            }
           }}
         >
           {isArabic ? (
             <div className="checkout-fields">
               <Field id="fullName" label={t("Full name")} error={fieldErrors.fullName}>
-                <input id="fullName" name="fullName" placeholder={t("Full name")} defaultValue={session?.name || ""} autoComplete="name" aria-invalid={Boolean(fieldErrors.fullName)} />
+                <input id="fullName" name="fullName" placeholder={t("Full name")} defaultValue={saved.fullName || session?.name || ""} autoComplete="name" aria-invalid={Boolean(fieldErrors.fullName)} />
               </Field>
               <Field id="phone" label={t("Phone number")} error={fieldErrors.phone}>
                 <input
                   id="phone"
                   name="phone"
+                  defaultValue={saved.phone || ""}
                   placeholder="05xxxxxxxx"
                   inputMode="tel"
                   autoComplete="tel"
                   aria-invalid={Boolean(fieldErrors.phone)}
-                />
-              </Field>
-              <Field id="region" label={t("Region")} error={fieldErrors.region}>
-                <SearchSelect
-                  id="region"
-                  name="region"
-                  value={saudiRegion}
-                  invalid={Boolean(fieldErrors.region)}
-                  options={SAUDI_REGIONS.map((item) => item.name)}
-                  placeholder={t("Select a region")}
-                  searchPlaceholder={t("Search region")}
-                  onChange={(next) => {
-                    setSaudiRegion(next);
-                    setSaudiCity("");
-                    clearField("region");
-                    clearField("city");
-                  }}
                 />
               </Field>
               <Field id="city" label={t("City")} error={fieldErrors.city}>
@@ -434,24 +444,21 @@ export function CheckoutPage() {
                   name="city"
                   value={saudiCity}
                   invalid={Boolean(fieldErrors.city)}
-                  options={saudiCities}
-                  disabled={!saudiRegion}
-                  placeholder={saudiRegion ? t("Select a city") : t("Choose a region first")}
+                  options={ALL_SAUDI_CITIES}
+                  placeholder={t("Select a city")}
                   searchPlaceholder={t("Search city")}
                   onChange={(next) => {
                     setSaudiCity(next);
                     clearField("city");
+                    writeSaved({ ...readForm(), city: next });
                   }}
                 />
               </Field>
               <Field id="district" label={t("District")} error={fieldErrors.district}>
-                <input id="district" name="district" placeholder={t("District")} autoComplete="address-level3" aria-invalid={Boolean(fieldErrors.district)} />
+                <input id="district" name="district" defaultValue={saved.district || ""} placeholder={t("District")} autoComplete="address-level3" aria-invalid={Boolean(fieldErrors.district)} />
               </Field>
               <Field id="addressLine" label={t("Full address")} error={fieldErrors.addressLine} wide>
-                <input id="addressLine" name="addressLine" placeholder={t("Street and building")} autoComplete="street-address" aria-invalid={Boolean(fieldErrors.addressLine)} />
-              </Field>
-              <Field id="postalCode" label={t("Postal code")}>
-                <input id="postalCode" name="postalCode" placeholder={t("Optional")} inputMode="numeric" autoComplete="postal-code" />
+                <input id="addressLine" name="addressLine" defaultValue={saved.addressLine || ""} placeholder={t("Street and building")} autoComplete="street-address" aria-invalid={Boolean(fieldErrors.addressLine)} />
               </Field>
             </div>
           ) : (
