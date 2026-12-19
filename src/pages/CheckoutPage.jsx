@@ -8,12 +8,12 @@ import { contentId, trackTikTok } from "../tiktok";
 import { isArabic, t, tx } from "../i18n";
 import { SearchSelect } from "../components/checkout/SearchSelect";
 import { US_STATES } from "../data/states";
-import { ALL_SAUDI_CITIES, isSaudiCityInRegion, isSaudiMobile, regionForCity } from "../data/saudiAddress";
+import { SAUDI_REGIONS, citiesForRegion, isSaudiCityInRegion, isSaudiMobile, regionForCity } from "../data/saudiAddress";
 
 // The customer's details, kept in this browser only, so a second try (say after a payment
 // that didn't go through) opens with the form already filled.
 const SAVED_KEY = "nx-checkout-details-v1";
-const SAVED_FIELDS = ["fullName", "phone", "city", "district", "addressLine"];
+const SAVED_FIELDS = ["fullName", "phone", "region", "city", "district", "addressLine"];
 
 function readSaved() {
   try {
@@ -21,6 +21,10 @@ function readSaved() {
   } catch {
     return {};
   }
+}
+
+function saudiRegionOf(saved) {
+  return saved.region || regionForCity(saved.city);
 }
 
 function writeSaved(values) {
@@ -50,8 +54,14 @@ export function CheckoutPage() {
   const checkoutTotal = isArabic ? Math.max(0, itemsTotal - bundleOff + checkoutShipping) + payFee : amountDue;
   const [country, setCountry] = useState(isArabic ? "Saudi Arabia" : currency === "GBP" ? "United Kingdom" : "United States");
   const [saved] = useState(() => (isArabic ? readSaved() : {}));
-  const [saudiCity, setSaudiCity] = useState(() => (ALL_SAUDI_CITIES.includes(saved.city) ? saved.city : ""));
-  const saudiRegion = regionForCity(saudiCity);
+  const [saudiRegion, setSaudiRegion] = useState(() => {
+    const region = saved.region || regionForCity(saved.city);
+    return SAUDI_REGIONS.some((item) => item.name === region) ? region : "";
+  });
+  const [saudiCity, setSaudiCity] = useState(() =>
+    saved.city && isSaudiCityInRegion(saudiRegionOf(saved), saved.city) ? saved.city : ""
+  );
+  const saudiCities = citiesForRegion(saudiRegion);
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
   const [pickExtra, setPickExtra] = useState(false);
@@ -163,8 +173,12 @@ export function CheckoutPage() {
         errors.phone = t("Enter a valid Saudi mobile number.");
       }
 
-      if (!order.city || !order.region || !isSaudiCityInRegion(order.region, order.city)) {
-        errors.city = t("Select a city");
+      if (!order.region) {
+        errors.region = t("Select a region");
+      }
+
+      if (!order.city || !isSaudiCityInRegion(order.region, order.city)) {
+        errors.city = t(order.region ? "Select a city" : "Choose a region first");
       }
 
       if (!order.district) {
@@ -439,19 +453,38 @@ export function CheckoutPage() {
                   aria-invalid={Boolean(fieldErrors.phone)}
                 />
               </Field>
+              <Field id="region" label={t("Region")} error={fieldErrors.region}>
+                <SearchSelect
+                  id="region"
+                  name="region"
+                  value={saudiRegion}
+                  invalid={Boolean(fieldErrors.region)}
+                  options={SAUDI_REGIONS.map((item) => item.name)}
+                  placeholder={t("Select a region")}
+                  searchPlaceholder={t("Search region")}
+                  onChange={(next) => {
+                    setSaudiRegion(next);
+                    setSaudiCity("");
+                    clearField("region");
+                    clearField("city");
+                    writeSaved({ ...readForm(), region: next, city: "" });
+                  }}
+                />
+              </Field>
               <Field id="city" label={t("City")} error={fieldErrors.city}>
                 <SearchSelect
                   id="city"
                   name="city"
                   value={saudiCity}
                   invalid={Boolean(fieldErrors.city)}
-                  options={ALL_SAUDI_CITIES}
-                  placeholder={t("Select a city")}
+                  options={saudiCities}
+                  disabled={!saudiRegion}
+                  placeholder={saudiRegion ? t("Select a city") : t("Choose a region first")}
                   searchPlaceholder={t("Search city")}
                   onChange={(next) => {
                     setSaudiCity(next);
                     clearField("city");
-                    writeSaved({ ...readForm(), city: next });
+                    writeSaved({ ...readForm(), region: saudiRegion, city: next });
                   }}
                 />
               </Field>
