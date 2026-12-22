@@ -4,3 +4,6 @@ dist/
 .env.local
 review-source.txt
 .vercel
+
+# local notes
+PROJECT_NOTES.md
