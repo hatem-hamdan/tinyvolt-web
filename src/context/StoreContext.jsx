@@ -113,7 +113,7 @@ export function StoreProvider({ children }) {
   const [authOpen, setAuthOpen] = useState(false);
   const [storefront, setStorefrontState] = useState(readStoredStorefront);
   const [storefrontReady, setStorefrontReady] = useState(true);
-  const [soldCount, setSoldCount] = useState(1842);
+  const [soldCount, setSoldCount] = useState(0);
   const [rating, setRating] = useState(4.5);
   const [reviewCount, setReviewCount] = useState(readStoredStorefront() === "mini" ? 86 : 214);
 
