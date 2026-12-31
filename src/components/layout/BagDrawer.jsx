@@ -90,7 +90,7 @@ export function BagDrawer() {
             );
           })
         )}
-        {isArabic && itemCount === 1 && cart[0] && String(cart[0].capacity || "").includes("mAh") &&
+        {isArabic && itemCount === 1 && cart[0] && String(cart[0].capacity || "").includes("4000") &&
         stockOf(variants, cart[0].color, cart[0].capacity) > 1 ? (
           <SecondPieceOffer
             unit={unitPrice(findVariant(variants, cart[0].color, cart[0].capacity), currency)}

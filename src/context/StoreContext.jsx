@@ -427,7 +427,8 @@ export function StoreProvider({ children }) {
     return sum + unitPrice(variant, currency) * line.quantity;
   }, 0);
   const shipping = cart.length ? shippingCost(itemCount, currency) : 0;
-  const bundleOff = cart.length ? bundleDiscount(itemCount, currency) : 0;
+  const count4000 = cart.reduce((sum, line) => (String(line.capacity || "").includes("4000") ? sum + line.quantity : sum), 0);
+  const bundleOff = cart.length ? bundleDiscount(count4000, currency) : 0;
   const amountDue = Math.max(0, itemsTotal - bundleOff + shipping);
 
   const value = useMemo(

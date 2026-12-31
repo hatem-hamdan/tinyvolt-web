@@ -94,8 +94,8 @@ export const SHOTS = [
 
 export const SIZE_VIDEO = "/media/size-compare.mp4";
 
-export const ARABIC_SAR_2000 = 70;
-export const ARABIC_SAR_4000 = 79;
+export const ARABIC_SAR_2000 = 79;
+export const ARABIC_SAR_4000 = 99;
 export const ARABIC_SAR_MINI = 99;
 export const ARABIC_PRODUCT_SAR = ARABIC_SAR_2000;
 export const ARABIC_SHIPPING_SAR = 0;
@@ -108,7 +108,8 @@ export const FACTORY_REVIEWS = 65;
 export const FACTORY_SOLD = 35225;
 // Tuwaiq's fee, passed to the customer on online payment. Same value in OrderService.TuwaiqFeeSar.
 export const ARABIC_TUWAIQ_FEE_SAR = 1.45;
-export const ARABIC_BUNDLE_OFF = 29;
+// Two 4000mAh pieces: the second one costs 50 (99 + 50 = 149). Same value in OrderService.BundleOffSar.
+export const ARABIC_BUNDLE_OFF = 49;
 
 export function formatMoney(amount, currency) {
   if (isArabic || currency === "SAR") {
@@ -147,6 +148,7 @@ export function unitPrice(variant, currency) {
   return currency === "GBP" ? variant.priceGBP : variant.priceUSD;
 }
 
+// quantity = how many 4000mAh pieces are in the bag. The offer is for 4000mAh only.
 export function bundleDiscount(quantity, currency) {
   if (!(isArabic || currency === "SAR")) {
     return 0;

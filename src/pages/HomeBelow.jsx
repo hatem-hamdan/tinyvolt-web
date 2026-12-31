@@ -78,7 +78,7 @@ export function HomeBelow() {
           {tx("From", "يبدأ من")} {formatMoney(fromPrice, currency)}
         </div>
         <div className="small" style={{ margin: "0 0 14px", fontWeight: 700 }}>
-          {tx("2000mAh 70 SAR · 4000mAh 79 SAR. Two pieces, 29 SAR off.", "2000mAh بـ 70 · 4000mAh بـ 79 · والثانية بـ 50 بس")}
+          {tx("2000mAh 79 SAR · 4000mAh 99 SAR. Two 4000mAh pieces for 149 SAR.", "2000mAh بـ 79 · 4000mAh بـ 99 · وقطعتين 4000 بـ 149")}
         </div>
         <Link className="primary full" to="/product">
           {t("View product")}
@@ -108,7 +108,7 @@ export function HomeBelow() {
       </details>
       <details className="faq-item">
         <summary>{t("Which capacity should I pick?")}</summary>
-        <p>{tx("2000 mAh is 70 SAR. 4000 mAh is 79 SAR and holds more charge. Two pieces of any size, 29 SAR off.", "2000mAh بـ 70 ريال، أخف للحمل اليومي. 4000mAh بـ 79 ريال ويشيل شحن أكثر. أي قطعتين خصم 29 ريال، يعني الثانية من 4000mAh بـ 50 ريال بس.")}</p>
+        <p>{tx("2000 mAh is 79 SAR. 4000 mAh is 99 SAR and holds more charge. Buy two 4000 mAh pieces and the second is 50 SAR, 149 SAR for both.", "2000mAh بـ 79 ريال، أخف للحمل اليومي. 4000mAh بـ 99 ريال ويشيل شحن أكثر. ولو أخذت قطعتين 4000mAh الثانية بـ 50 ريال، يعني القطعتين بـ 149 ريال.")}</p>
       </details>
       <details className="faq-item">
         <summary>{t("Do you ship to the US and the UK?")}</summary>

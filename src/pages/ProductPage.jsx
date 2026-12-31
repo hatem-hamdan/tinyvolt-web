@@ -136,7 +136,7 @@ export function ProductPage() {
                   <li>{t("LED light for dark moments")}</li>
                   <li>{t("We deliver to every region in Saudi Arabia")}</li>
                   <li>{tx("Free delivery across Saudi Arabia.", "توصيل مجاني لكل السعودية.")}</li>
-                  <li>{tx("2000mAh 70 SAR · 4000mAh 79 SAR. Two pieces, 29 SAR off.", "2000mAh بـ 70 ريال · 4000mAh بـ 79 ريال · والثانية بـ 50 ريال بس")}</li>
+                  <li>{tx("2000mAh 79 SAR · 4000mAh 99 SAR. Two 4000mAh pieces for 149 SAR.", "2000mAh بـ 79 ريال · 4000mAh بـ 99 ريال · وقطعتين 4000mAh بـ 149 ريال")}</li>
                 </>
               ) : (
                 <>
@@ -175,7 +175,7 @@ export function ProductPage() {
               ? `${tx("Add to bag", "أضف للسلة")} · ${formatMoney(price * quantity, currency)}`
               : t("Sold out")}
           </button>
-          {isArabic && !isMini && available && quantity === 1 ? (
+          {isArabic && !isMini && available && quantity === 1 && String(capacity || "").includes("4000") ? (
             <SecondPieceOffer unit={price} currency={currency} label="القطعة الثانية بـ" />
           ) : null}
           {!isMini ? (
