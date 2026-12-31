@@ -371,7 +371,7 @@ export function CheckoutPage() {
                   )}
                 </p>
               ) : (
-                <p className="ship-unlocked">{tx("Online payment includes free delivery.", "الدفع الإلكتروني يشمل توصيل مجاني.")}</p>
+                <p className="ship-unlocked">{tx("Free delivery.", "التوصيل مجاني.")}</p>
               )
             ) : checkoutShipping ? (
               <div className="ship-offer">
@@ -555,7 +555,7 @@ export function CheckoutPage() {
             {tx(
               `One item ships for ${formatMoney(currency === "GBP" ? 5.5 : 7, currency)}. Two or more ship free.`,
               payMethod === "cod"
-                ? "الدفع عند الاستلام: توصيل 10 ر.س لجميع مناطق السعودية."
+                ? "الدفع عند الاستلام: توصيل مجاني لجميع مناطق السعودية، وتأكد طلبك بالواتساب بعد الطلب."
                 : `الدفع الإلكتروني: توصيل مجاني لجميع مناطق السعودية، ورسوم خدمة ${ARABIC_TUWAIQ_FEE_SAR} ر.س.`
             )}
           </p>

@@ -130,7 +130,7 @@ const PAGES = {
           ],
           [
             "Pay online with Tuwaiq Pay (Visa, mada, Mastercard) with a 1.45 SAR service fee and free delivery, or pay the courier on delivery with 10 SAR delivery.",
-            "طريقة الدفع: دفع إلكتروني عن طريق طويق باي (مدى، Apple Pay، فيزا، ماستركارد) برسوم خدمة 1.45 ر.س، والتوصيل مجاني.",
+            "طريقة الدفع: دفع إلكتروني عن طريق طويق باي (مدى، Apple Pay، فيزا، ماستركارد) برسوم خدمة 1.45 ر.س، أو الدفع عند الاستلام للمندوب بعد تأكيد الطلب بالواتساب من نفس رقم الجوال المكتوب في الطلب. والتوصيل مجاني في الحالتين.",
           ],
         ],
       },
