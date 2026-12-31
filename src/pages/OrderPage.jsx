@@ -4,7 +4,7 @@ import { cancelOrder, getOrder, orderLink, readSavedOrders, requestReturn, track
 import { errorMessage } from "../api/client";
 import { Spinner } from "../components/Spinner";
 import { useStore } from "../context/StoreContext";
-import { connectorLabel, formatOrderLine, formatOrderShipping, formatOrderTotal, shippingLabel } from "../data/catalog";
+import { STORE_WHATSAPP, connectorLabel, formatOrderLine, formatOrderShipping, formatOrderTotal, shippingLabel } from "../data/catalog";
 import { t, tx } from "../i18n";
 
 const STEPS = ["Placed", "Preparing", "Shipped", "Delivered"];
@@ -116,6 +116,10 @@ export function OrderPage() {
       <Link className="text-button" to="/orders">
         {t("Your orders")}
       </Link>
+
+      {order.paymentMethod === "COD" && !order.phoneConfirmedAt && order.status !== "Cancelled" ? (
+        <ConfirmOnWhatsApp order={order} />
+      ) : null}
 
       {justPlaced && session ? (
         // Signed in: the order is already in the account, so no link to keep.
@@ -435,4 +439,33 @@ function formatWhen(value) {
   const text = String(value || "");
   const date = new Date(/Z$|[+-]\d\d:\d\d$/.test(text) ? text : `${text}Z`);
   return date.toLocaleString();
+}
+
+// Cash orders: the customer sends one WhatsApp message from the phone on the order.
+// The admin checks the sender's number matches and confirms; only then is the order shipped.
+function ConfirmOnWhatsApp({ order }) {
+  const text = `السلام عليكم، أبي أأكد طلبي رقم ${order.orderNumber}`;
+  const href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+  return (
+    <div className="guest-keep-box confirm-wa" role="status">
+      <span className="pay-notice-badge">{tx("One step left", "باقي خطوة وحدة")}</span>
+      <h3>{tx("Confirm your order on WhatsApp", "أكّد طلبك بالواتساب")}</h3>
+      <p>
+        {tx(
+          "Send us the ready message from the same phone number you used in the order. We ship as soon as it arrives.",
+          "أرسل لنا الرسالة الجاهزة من نفس رقم الجوال اللي كتبته في الطلب، ونشحن طلبك أول ما توصلنا."
+        )}
+      </p>
+      <a className="primary full wa-confirm-btn" href={href} target="_blank" rel="noreferrer">
+        {tx("Confirm on WhatsApp", "أكّد الطلب بالواتساب")}
+      </a>
+      <p className="small">
+        {tx(
+          "Orders that are not confirmed are not shipped.",
+          "الطلب ما ينشحن إلا بعد التأكيد."
+        )}
+      </p>
+    </div>
+  );
 }

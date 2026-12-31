@@ -99,9 +99,11 @@ export const ARABIC_SAR_4000 = 99;
 export const ARABIC_SAR_MINI = 99;
 export const ARABIC_PRODUCT_SAR = ARABIC_SAR_2000;
 export const ARABIC_SHIPPING_SAR = 0;
-export const ARABIC_COD_SHIPPING_SAR = 10;
-// Cash on delivery is switched off in the Arabic store. Set true to bring it back.
-export const ARABIC_COD_ENABLED = false;
+export const ARABIC_COD_SHIPPING_SAR = 0;
+// Cash on delivery is on. A cash order ships only after the customer confirms it on WhatsApp
+// (the message must come from the phone on the order) and the admin presses "confirm".
+export const ARABIC_COD_ENABLED = true;
+export const STORE_WHATSAPP = "966566786181";
 // The factory's own numbers from its product page (Dec 2026). Shown as the factory's, not ours.
 export const FACTORY_RATING = 5.0;
 export const FACTORY_REVIEWS = 65;

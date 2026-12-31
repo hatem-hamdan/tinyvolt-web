@@ -151,10 +151,8 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
       const response = await createCodOrder(body);
       rememberLastOrder(response.data.orderNumber, body.phone);
 
-      // 201 = new order. 200 = the same order sent again; its purchase is already counted.
-      if (response.status === 201) {
-        trackPurchase(response.data, body.phone);
-      }
+      // Cash orders are counted as a sale only after the customer confirms on WhatsApp
+      // (the server reports it then), so no purchase event here.
       await new Promise((resolve) => window.setTimeout(resolve, 400));
       clearCardStarted();
       clearCart();
@@ -238,8 +236,8 @@ export function TamPaySlot({ orderBody, validate, payMethod, onPayMethod }) {
           <span className="pay-method-title">{t("Cash on delivery")}</span>
           <span className="pay-method-note">
             {tx(
-              `Pay the courier · delivery ${formatMoney(ARABIC_COD_SHIPPING_SAR, "SAR")}`,
-              `تدفع للمندوب · توصيل ${ARABIC_COD_SHIPPING_SAR} ر.س`
+              ARABIC_COD_SHIPPING_SAR ? `Pay the courier · delivery ${formatMoney(ARABIC_COD_SHIPPING_SAR, "SAR")}` : "Pay the courier · free delivery · confirm on WhatsApp",
+              ARABIC_COD_SHIPPING_SAR ? `تدفع للمندوب · توصيل ${ARABIC_COD_SHIPPING_SAR} ر.س` : "تدفع للمندوب · توصيل مجاني · تأكيد الطلب بالواتساب"
             )}
           </span>
         </button>

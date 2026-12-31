@@ -193,6 +193,11 @@ export function testShipAdminOrder(orderNumber) {
   return api.post(`/api/admin/orders/${encodeURIComponent(orderNumber)}/ship-test`);
 }
 
+// Cash order: the customer's WhatsApp message came from the order's phone. Unlocks shipping.
+export function confirmAdminOrderPhone(orderNumber) {
+  return api.post(`/api/admin/orders/${encodeURIComponent(orderNumber)}/confirm-phone`);
+}
+
 // Sends the order to Mapit and books the carrier (J&T by default).
 export function shipAdminOrder(orderNumber) {
   return api.post(`/api/admin/orders/${encodeURIComponent(orderNumber)}/ship`);

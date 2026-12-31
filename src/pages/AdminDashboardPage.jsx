@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { errorMessage } from "../api/client";
-import { getAdminActivity, getMapitWebhook, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, shipAdminOrder, testShipAdminOrder, updateAdminOrder } from "../api/orderApi";
+import { confirmAdminOrderPhone, getAdminActivity, getMapitWebhook, getAdminOrders, getAdminReturns, refundReturn, rejectReturn, shipAdminOrder, testShipAdminOrder, updateAdminOrder } from "../api/orderApi";
 import { Spinner } from "../components/Spinner";
 import { useStore } from "../context/StoreContext";
 import { connectorLabel, formatMoney } from "../data/catalog";
@@ -228,6 +228,10 @@ export function AdminDashboardPage() {
               />
               <Row label={t("Date")} value={formatWhen(order.createdAt)} />
             </dl>
+            <PhoneConfirmBox
+              order={order}
+              onSaved={(saved) => setOrders((current) => current.map((row) => (row.orderNumber === saved.orderNumber ? saved : row)))}
+            />
             <ShipmentBox
               order={order}
               onSaved={(saved) => setOrders((current) => current.map((row) => (row.orderNumber === saved.orderNumber ? saved : row)))}
@@ -534,6 +538,70 @@ const SHIPMENT_LABELS = {
   FAILED: "فشلت الشحنة",
   ERROR: "ما انعملت الشحنة",
 };
+
+// Cash orders: shows whether the customer confirmed on WhatsApp. Before pressing confirm,
+// check in WhatsApp that the message with this order number came from the phone shown here.
+function PhoneConfirmBox({ order, onSaved }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  if (order.paymentMethod !== "COD" || order.status === "Cancelled") {
+    return null;
+  }
+
+  if (order.phoneConfirmedAt) {
+    return (
+      <p className="small" style={{ color: "#15803d", fontWeight: 700, margin: "8px 0" }}>
+        ✅ الرقم مؤكد بالواتساب · {formatWhen(order.phoneConfirmedAt)}
+      </p>
+    );
+  }
+
+  const raw = String(order.phone || "").replace(/\D/g, "").replace(/^00/, "");
+  const digits = raw.startsWith("966") ? raw : raw.startsWith("0") ? `966${raw.slice(1)}` : raw.length === 9 ? `966${raw}` : raw;
+
+  async function confirm() {
+    const ok = window.confirm(
+      `تأكدت إن رسالة "أأكد طلبي رقم ${order.orderNumber}" جاتك في الواتساب من الرقم ${order.phone}؟`
+    );
+
+    if (!ok) {
+      return;
+    }
+
+    setBusy(true);
+    setError("");
+
+    try {
+      const response = await confirmAdminOrderPhone(order.orderNumber);
+      onSaved(response.data);
+    } catch (err) {
+      setError(err?.response?.data?.message || "ما قدرنا نأكد الطلب. جرب مرة ثانية.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div style={{ border: "2px solid #f59e0b", background: "#fffbeb", borderRadius: 12, padding: 12, margin: "10px 0" }}>
+      <b>⏳ بانتظار تأكيد العميل بالواتساب</b>
+      <p className="small" style={{ margin: "6px 0" }}>
+        اشحن بعد ما توصلك رسالة فيها رقم الطلب {order.orderNumber} من نفس الرقم {order.phone}.
+      </p>
+      <div className="inline-row">
+        <button type="button" className="primary compact" disabled={busy} onClick={confirm}>
+          {busy ? "..." : "تأكيد الرقم"}
+        </button>
+        {digits ? (
+          <a className="ghost compact" href={`https://wa.me/${digits}`} target="_blank" rel="noreferrer">
+            فتح محادثته
+          </a>
+        ) : null}
+      </div>
+      {error ? <p className="form-error">{error}</p> : null}
+    </div>
+  );
+}
 
 function ShipmentBox({ order, onSaved }) {
   const [busy, setBusy] = useState(false);
