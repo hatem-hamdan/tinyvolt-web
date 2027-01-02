@@ -3,13 +3,14 @@ import { useStore } from "../../context/StoreContext";
 import { isArabic } from "../../i18n";
 
 const WHATSAPP_NUMBER = "966566786181";
-const WHATSAPP_TEXT = "السلام عليكم، أبي أطلب شاحن NexuvoSaudi الميدالية.";
+// A question, not an order: orders go through the site (the ad reporting and phone check live there).
+const WHATSAPP_TEXT = "السلام عليكم، عندي سؤال عن شاحن الميدالية.";
 
 export function WhatsAppButton() {
   const { pathname } = useLocation();
   const { bagOpen, authOpen } = useStore();
 
-  if (!isArabic || !WHATSAPP_NUMBER || pathname.startsWith("/checkout") || bagOpen || authOpen) {
+  if (!isArabic || !WHATSAPP_NUMBER || pathname.startsWith("/checkout") || pathname.startsWith("/product") || bagOpen || authOpen) {
     return null;
   }
 

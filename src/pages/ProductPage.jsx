@@ -175,6 +175,9 @@ export function ProductPage() {
               ? `${tx("Add to bag", "أضف للسلة")} · ${formatMoney(price * quantity, currency)}`
               : t("Sold out")}
           </button>
+          {isArabic && !isMini && available ? (
+            <p className="order-here-note">اطلب من هنا مباشرة · الدفع عند الاستلام، ما تدفع شي الحين</p>
+          ) : null}
           {isArabic && !isMini && available && quantity === 1 && String(capacity || "").includes("4000") ? (
             <SecondPieceOffer unit={price} currency={currency} label="القطعة الثانية بـ" />
           ) : null}
